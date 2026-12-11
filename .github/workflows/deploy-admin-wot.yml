@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify approved publication boundaries
+        run: node scripts/verify-release-scope.mjs
       - name: Check reviewed backend manifest and private configuration
         run: node scripts/prepare-admin-wot-release.mjs --check-env
       - name: Install locked backend dependencies without lifecycle scripts
@@ -48,7 +50,7 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
         run: >-
           npx --yes firebase-tools@13.35.1 deploy
-          --only functions:admin-wot
+          --only functions:admin-wot:adminWOT
           --config firebase.admin-wot.json
           --project myappproject-f71fd
           --non-interactive

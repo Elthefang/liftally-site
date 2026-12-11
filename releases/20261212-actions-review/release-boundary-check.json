@@ -1,0 +1,19 @@
+{
+  "checkedDate": "2026-12-12",
+  "releaseID": "20261211-plan-week3-cloud",
+  "hostingBaselineStillMatches": true,
+  "liveHostingVersion": "projects/myappproject-f71fd/sites/myappproject-f71fd/versions/4bd128cc71d441bf",
+  "existingFunctions": 19,
+  "adminFunctionAlreadyDeployed": false,
+  "websiteManifestFiles": 189,
+  "backendTarget": "functions:admin-wot:adminWOT",
+  "existingWOTRewritePreserved": true,
+  "AASAUnchanged": true,
+  "cloudRulesDeploymentIncluded": false,
+  "appChangesIncluded": false,
+  "githubCredentialAvailable": false,
+  "githubPrincipalVerified": false,
+  "actionsReadyToDeploy": false,
+  "cloudIAMChangedByThisAudit": false,
+  "programDeployedByThisAudit": false
+}

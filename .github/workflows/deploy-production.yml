@@ -32,6 +32,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Verify approved publication boundaries
+        run: node scripts/verify-release-scope.mjs
       - name: Package the reviewed website files
         run: node scripts/build-production.mjs
       - name: Authenticate to Firebase

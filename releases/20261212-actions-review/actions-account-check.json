@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "project": "myappproject-f71fd",
+  "releaseID": "20261211-plan-week3-cloud",
+  "commit": "e41f96a728dac8a798064ee53b743f5a1f7085dc",
+  "runID": "48822241090",
+  "environment": "production",
+  "checkedAt": "2026-12-11T16:12:23.511Z",
+  "credentialPresent": false,
+  "authenticated": false,
+  "checks": {},
+  "deploymentPerformed": false,
+  "cloudMutationsPerformed": false,
+  "secretPayloadsRead": false,
+  "error": "Deployment credential is not available to the production environment.",
+  "workflowURL": "https://github.com/Elthefang/liftally-site/actions/runs/48822241090",
+  "readiness": "BLOCKED: expected credential unavailable"
+}
