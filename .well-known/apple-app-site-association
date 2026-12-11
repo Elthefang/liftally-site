@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U6XSG754U9.PlayGround.Liftally"],
+        "components": [
+          {
+            "/": "/wot/weekly-plan/*",
+            "comment": "Open Liftally Weekly Plan share links in the app."
+          }
+        ]
+      }
+    ]
+  }
+}

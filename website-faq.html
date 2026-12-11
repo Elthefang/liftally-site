@@ -11,27 +11,37 @@
   <link rel="canonical" href="https://liftally.app/website-faq" />
   <title>Liftally Website FAQ | Benchmarks and Website Tools</title>
   <link rel="icon" href="favicon.ico" />
-  <script src="firebase/firebase-config.staging.js?v=20260803a"></script>
-  <script type="module" src="firebase/liftally-staging-backend.js?v=20260803a"></script>
+  <script src="firebase/firebase-config.production.js?v=20260803a"></script>
+  <script type="module" src="firebase/liftally-production-backend.js?v=20260803a"></script>
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=ui-20261207" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      {"@type":"Question","name":"What is the Weight Class Explorer?","acceptedAnswer":{"@type":"Answer","text":"The Weight Class Explorer compares your entered squat, bench press, deadlift, Total, and DOTS with matching historical powerlifting results."}},
+      {"@type":"Question","name":"What is the Weight Class Explorer?","acceptedAnswer":{"@type":"Answer","text":"Enter your bodyweight and one or more lifts. Leave the others blank. Results compare each entered lift with matching historical SBD meet records by default. Single-lift meet datasets are available under Advanced comparison options. Total and DOTS require all three lifts."}},
       {"@type":"Question","name":"What does a percentile mean?","acceptedAnswer":{"@type":"Answer","text":"A percentile shows how your result compares with matching historical entries. For example, P34 means your result is higher than approximately 34% of the results in the selected benchmark group."}},
       {"@type":"Question","name":"What is the difference between Total and DOTS percentile?","acceptedAnswer":{"@type":"Answer","text":"Total percentile compares your combined squat, bench press, and deadlift weight. DOTS percentile compares your DOTS score, which adjusts performance relative to bodyweight."}},
       {"@type":"Question","name":"Where does the benchmark data come from?","acceptedAnswer":{"@type":"Answer","text":"The benchmarks are calculated from historical OpenPowerlifting results using the filters shown with your result, such as sex, equipment, federation, tested status, and weight class."}},
       {"@type":"Question","name":"Can I compare the same performance across weight classes?","acceptedAnswer":{"@type":"Answer","text":"Yes. The weight-class comparison applies the same entered Total or DOTS to historical benchmarks from other classes. It does not predict how changing bodyweight would affect your strength, eligibility, or meet placing."}},
       {"@type":"Question","name":"What does the SBD Percentile Profile show?","acceptedAnswer":{"@type":"Answer","text":"The radar chart compares your squat, bench press, and deadlift percentiles. It helps show whether one lift ranks higher or lower than your other lifts within the selected historical benchmark."}},
-      {"@type":"Question","name":"Why is a percentile unavailable?","acceptedAnswer":{"@type":"Answer","text":"A percentile may be unavailable when there are not enough matching historical entries or when the selected benchmark combination is not supported."}},
+      {"@type":"Question","name":"Why is a percentile unavailable?","acceptedAnswer":{"@type":"Answer","text":"A percentile requires at least 50 matching athletes after deduplication. The site shows available sample counts, recorded meets and actual meet dates, including for small groups. It offers other eligible standards only as an explicit choice, preserving your event, sex category and entered weights. Missing coverage and loading failures are not treated as zero competitors; event data and sources are never pooled."}},
       {"@type":"Question","name":"Are these results training recommendations?","acceptedAnswer":{"@type":"Answer","text":"No. The results provide historical comparison context only. They are not training, medical, competition, or weight-management recommendations."}},
+      {"@type":"Question","name":"What do the coverage counts and dates mean?","acceptedAnswer":{"@type":"Answer","text":"Athletes are deduplicated by Name + Sex within the exact comparison group. Recorded meets are distinct date, name, location and organization combinations from qualifying appearances; the CSV has no official meet ID. Actual meet dates show the first and last qualifying appearances, including repeat athletes. They differ from the filter window and snapshot date, and do not prove continuous or complete coverage. Original SBD and single-lift eligibility rules remain separate."}},
       {"@type":"Question","name":"Can I save my results?","acceptedAnswer":{"@type":"Answer","text":"You can explore results without signing in. Sign in to save supported benchmark snapshots and access them again later."}}
     ]
   }
   </script>
+
+  <!-- language-variants:start -->
+  <link rel="alternate" hreflang="en" href="https://liftally.app/website-faq" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://liftally.app/zh-hant/website-faq" />
+  <link rel="alternate" hreflang="x-default" href="https://liftally.app/website-faq" />
+  <script src="/locales/zh-hant.js?v=20261207-ui1"></script>
+  <script src="/i18n.js?v=20261207-ui1"></script>
+  <link rel="stylesheet" href="/i18n.css?v=20261207-ui1" />
+  <!-- language-variants:end -->
 </head>
 <body class="site-shell legal-page faq-page">
   <header class="site-header">
@@ -51,18 +61,19 @@
   <main class="policy faq-page-content">
     <section class="policy-hero"><div class="container"><p class="faq-eyebrow">Website FAQ</p><h1>Liftally Website FAQ</h1></div></section>
     <section class="policy-body"><div class="container"><div class="faq-grid">
-      <article class="faq-card"><h2>What is the Weight Class Explorer?</h2><p>The <a href="/weight-class-explorer">Weight Class Explorer</a> compares your entered squat, bench press, deadlift, Total, and DOTS with matching historical powerlifting results.</p></article>
+      <article class="faq-card"><h2>What is the Weight Class Explorer?</h2><p>Enter your bodyweight and one or more lifts. Leave the others blank. Results compare each entered lift with matching historical SBD meet records by default. Single-lift meet datasets are available under Advanced comparison options. Total and DOTS require all three lifts.</p></article>
       <article class="faq-card"><h2>What does a percentile mean?</h2><p>A percentile shows how your result compares with matching historical entries. For example, P34 means your result is higher than approximately 34% of the results in the selected benchmark group.</p></article>
       <article class="faq-card"><h2>What is the difference between Total and DOTS percentile?</h2><p>Total percentile compares your combined squat, bench press, and deadlift weight. DOTS percentile compares your DOTS score, which adjusts performance relative to bodyweight.</p></article>
       <article class="faq-card"><h2>Where does the benchmark data come from?</h2><p>The benchmarks are calculated from historical OpenPowerlifting results using the filters shown with your result, such as sex, equipment, federation, tested status, and weight class.</p></article>
       <article class="faq-card"><h2>Can I compare the same performance across weight classes?</h2><p>Yes. The weight-class comparison applies the same entered Total or DOTS to historical benchmarks from other classes. It does not predict how changing bodyweight would affect your strength, eligibility, or meet placing.</p></article>
       <article class="faq-card"><h2>What does the SBD Percentile Profile show?</h2><p>The radar chart compares your squat, bench press, and deadlift percentiles. It helps show whether one lift ranks higher or lower than your other lifts within the selected historical benchmark.</p></article>
-      <article class="faq-card"><h2>Why is a percentile unavailable?</h2><p>A percentile may be unavailable when there are not enough matching historical entries or when the selected benchmark combination is not supported.</p></article>
+      <article class="faq-card"><h2>Why is a percentile unavailable?</h2><p>A percentile requires at least 50 matching athletes after deduplication. The site shows available sample counts, recorded meets and actual meet dates, including for small groups. It offers other eligible standards only as an explicit choice, preserving your event, sex category and entered weights. Missing coverage and loading failures are not treated as zero competitors; event data and sources are never pooled.</p></article>
       <article class="faq-card"><h2>Are these results training recommendations?</h2><p>No. The results provide historical comparison context only. They are not training, medical, competition, or weight-management recommendations.</p></article>
+      <article class="faq-card"><h2>What do the coverage counts and dates mean?</h2><p>Athletes are deduplicated by Name + Sex within the exact comparison group. Recorded meets are distinct date, name, location and organization combinations from qualifying appearances; the CSV has no official meet ID. Actual meet dates show the first and last qualifying appearances, including repeat athletes. They differ from the filter window and snapshot date, and do not prove continuous or complete coverage. Original SBD and single-lift eligibility rules remain separate.</p></article>
       <article class="faq-card"><h2>Can I save my results?</h2><p>You can explore results without signing in. Sign in to save supported benchmark snapshots and access them again later.</p></article>
     </div><p class="faq-cross-link">Looking for app guidance? <a href="/app-faq">View the App FAQ</a>.</p></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand"><span class="footer-title">Liftally</span><p>© 2026 YI SHAN FANG</p></div><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/website-faq" aria-current="page">Website FAQ</a><a href="/app-faq">App FAQ</a><a href="/request-access">Contact</a><a href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&ct=site_website_faq&mt=8" target="_blank" rel="noopener">Download</a></div></div></footer>
-  <script src="site.js"></script>
+  <script src="site.js?v=ui-20261207"></script>
 </body>
 </html>

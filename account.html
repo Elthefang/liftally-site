@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://liftally.app/account" />
   <title>Account - Liftally</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H20Z94NQHJ"></script>
-  <script src="firebase/firebase-config.staging.js?v=20260803b"></script>
-  <script type="module" src="firebase/liftally-staging-backend.js?v=20260803b"></script>
+  <script src="firebase/firebase-config.production.js?v=20260803b"></script>
+  <script type="module" src="firebase/liftally-production-backend.js?v=20260803b"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=ui-20261207" />
   <style>
     .account-hero {
       padding: clamp(56px, 8vw, 88px) 0 28px;
@@ -779,6 +779,6 @@
     renderSnapshots([]);
     updateControls(null);
   </script>
-  <script src="site.js"></script>
+  <script src="site.js?v=ui-20261207"></script>
 </body>
 </html>

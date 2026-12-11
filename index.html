@@ -17,11 +17,11 @@
   <meta name="twitter:image" content="https://liftally.app/images/liftally-social-preview.png" />
   <link rel="canonical" href="https://liftally.app/" />
   <title>Liftally — AI Strength Training App</title>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Liftally?","acceptedAnswer":{"@type":"Answer","text":"Liftally is a strength training app for lifters who want to plan sessions, track performance, and understand training progress over time."}},{"@type":"Question","name":"What can I track with Liftally?","acceptedAnswer":{"@type":"Answer","text":"Liftally helps you track lifts, sessions, training trends, strength metrics, and progress context in one place."}},{"@type":"Question","name":"How does Liftally use training data?","acceptedAnswer":{"@type":"Answer","text":"Liftally uses your recorded training information to present performance context and session-level suggestions. Your results should be used alongside your own judgment and training plan."}},{"@type":"Question","name":"Does Liftally include powerlifting tools?","acceptedAnswer":{"@type":"Answer","text":"Liftally's website includes the Weight Class Explorer, which provides powerlifting class, SBD total, DOTS, and historical performance context."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Liftally?","acceptedAnswer":{"@type":"Answer","text":"Liftally is a strength training app for lifters who want to plan sessions, track performance, and understand training progress over time."}},{"@type":"Question","name":"What can I track with Liftally?","acceptedAnswer":{"@type":"Answer","text":"Liftally helps you track lifts, sessions, training trends, strength metrics, and progress context in one place."}},{"@type":"Question","name":"How does Liftally use training data?","acceptedAnswer":{"@type":"Answer","text":"Liftally uses your recorded training information to present performance context and session-level suggestions. Your results should be used alongside your own judgment and training plan."}},{"@type":"Question","name":"Does Liftally include powerlifting tools?","acceptedAnswer":{"@type":"Answer","text":"Liftally's website includes the Weight Class Explorer, which provides historical SBD, bench-only and deadlift-only comparisons, weight-class context, and target weight gaps."}}]}</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H20Z94NQHJ"></script>
-  <script src="firebase/firebase-config.staging.js?v=20260803a"></script>
-  <script type="module" src="firebase/liftally-staging-backend.js?v=20260803a"></script>
+  <script src="firebase/firebase-config.production.js?v=20260803a"></script>
+  <script type="module" src="firebase/liftally-production-backend.js?v=20260803a"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -638,12 +638,14 @@
       position: absolute;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      font-family: var(--font-display);
-      font-size: 30vw;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: clamp(48px, 20vw, 400px);
+      line-height: 1;
       color: var(--accent-subtle);
       white-space: nowrap;
       pointer-events: none;
-      letter-spacing: 10px;
+      letter-spacing: 0.02em;
     }
 
     .cta h2 { margin-bottom: 32px; }
@@ -859,7 +861,16 @@
     .home-auth-mode-switch button { border: 0; background: none; color: var(--site-accent); font-weight: 800; cursor: pointer; }
     .site-auth button[hidden] { display: none !important; }
   </style>
-  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="site.css?v=ui-20261207" />
+
+  <!-- language-variants:start -->
+  <link rel="alternate" hreflang="en" href="https://liftally.app/" />
+  <link rel="alternate" hreflang="zh-Hant" href="https://liftally.app/zh-hant/" />
+  <link rel="alternate" hreflang="x-default" href="https://liftally.app/" />
+  <script src="/locales/zh-hant.js?v=20261207-ui1"></script>
+  <script src="/i18n.js?v=20261207-ui1"></script>
+  <link rel="stylesheet" href="/i18n.css?v=20261207-ui1" />
+  <!-- language-variants:end -->
 </head>
 <body class="site-shell">
 
@@ -1047,7 +1058,7 @@
           <article><h3>What is Liftally?</h3><p>Liftally is a strength training app for lifters who want to plan sessions, track performance, and understand training progress over time.</p></article>
           <article><h3>What can I track with Liftally?</h3><p>Liftally helps you track lifts, sessions, training trends, strength metrics, and progress context in one place.</p></article>
           <article><h3>How does Liftally use training data?</h3><p>Liftally uses your recorded training information to present performance context and session-level suggestions. Your results should be used alongside your own judgment and training plan.</p></article>
-          <article><h3>Does Liftally include powerlifting tools?</h3><p>Liftally's website includes the <a href="/weight-class-explorer">Weight Class Explorer</a>, which provides powerlifting class, SBD total, DOTS, and historical performance context.</p></article>
+          <article><h3>Does Liftally include powerlifting tools?</h3><p>Liftally's website includes the <a href="/weight-class-explorer">Weight Class Explorer</a>, which provides historical SBD, bench-only and deadlift-only comparisons, weight-class context, and target weight gaps.</p></article>
         </div>
         <p class="website-faq-link"><a href="/app-faq">View all app FAQs</a></p>
       </div>
@@ -1611,7 +1622,7 @@
         : 'rgba(229,235,234,0.85)';
     });
   </script>
-  <script src="site.js"></script>
+  <script src="site.js?v=ui-20261207"></script>
 
 </body>
 </html>
