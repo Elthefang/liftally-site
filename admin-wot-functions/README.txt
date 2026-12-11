@@ -1,6 +1,6 @@
 Liftally website administrator import — prepared, NOT DEPLOYED
 
-See DEPLOYMENT.txt for the reviewed release scope, cloud setup, manual acceptance,
+See DEPLOYMENT.txt for the reviewed release scope, configured cloud settings, manual acceptance,
 publication order, rollback and private-retention policy. It supersedes earlier
 local-only deployment notes. No App or existing backend service is modified.
 

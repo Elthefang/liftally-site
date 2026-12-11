@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: 'After approval, type 20261211-plan-week2-admin; deploys only the NEW admin-wot codebase'
+        description: 'After approval, type 20261211-plan-week3-cloud; deploys only the NEW admin-wot codebase'
         required: true
         type: string
       cloud_setup_confirmed:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.inputs.confirm_release == '20261211-plan-week2-admin' && inputs.cloud_setup_confirmed == true
+    if: github.event.inputs.confirm_release == '20261211-plan-week3-cloud' && inputs.cloud_setup_confirmed == true
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -32,19 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Prepare private administrator configuration
-        env:
-          ADMIN_WOT_UIDS: ${{ secrets.ADMIN_WOT_UIDS }}
-        run: |
-          python3 - <<'PY'
-          import os, pathlib, re
-          value = os.environ.get('ADMIN_WOT_UIDS', '').strip()
-          if not re.fullmatch(r'[A-Za-z0-9_-]{10,128}(?:,[A-Za-z0-9_-]{10,128})*', value):
-              raise SystemExit('Configure the private administrator allow-list before release.')
-          path = pathlib.Path('admin-wot-functions/.env.myappproject-f71fd')
-          path.write_text('ADMIN_WOT_UIDS=' + value + '\nADMIN_WOT_ENABLED=true\n')
-          path.chmod(0o600)
-          PY
       - name: Check reviewed backend manifest and private configuration
         run: node scripts/prepare-admin-wot-release.mjs --check-env
       - name: Install locked backend dependencies without lifecycle scripts
@@ -65,6 +52,6 @@ jobs:
           --config firebase.admin-wot.json
           --project myappproject-f71fd
           --non-interactive
-      - name: Remove temporary private settings
+      - name: Remove temporary deployment credential
         if: always()
-        run: rm -f admin-wot-functions/.env.myappproject-f71fd "$RUNNER_TEMP/firebase-service-account.json"
+        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"

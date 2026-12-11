@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: 'After manual acceptance, type 20261211-plan-week2-admin to deploy Hosting only'
+        description: 'After manual acceptance, type 20261211-plan-week3-cloud to deploy Hosting only'
         required: true
         type: string
       admin_api_ready:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.inputs.confirm_release == '20261211-plan-week2-admin' && inputs.admin_api_ready == true
+    if: github.event.inputs.confirm_release == '20261211-plan-week3-cloud' && inputs.admin_api_ready == true
     runs-on: ubuntu-latest
     environment: production
     steps:

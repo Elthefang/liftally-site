@@ -4,8 +4,8 @@ import {readFile,mkdir,rm,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve,dirname,join,sep} from 'node:path';
 const root=resolve(new URL('..',import.meta.url).pathname);
-const manifest=JSON.parse(await readFile(join(root,'releases/20261211-plan-week2-admin/release-manifest.json'),'utf8'));
-if(manifest.releaseID!=='20261211-plan-week2-admin'||manifest.hostingProject!=='myappproject-f71fd')throw Error('Unexpected release manifest.');
+const manifest=JSON.parse(await readFile(join(root,'releases/20261211-plan-week3-cloud/release-manifest.json'),'utf8'));
+if(manifest.releaseID!=='20261211-plan-week3-cloud'||manifest.hostingProject!=='myappproject-f71fd')throw Error('Unexpected release manifest.');
 const checked=[];
 for(const file of manifest.files){
  const source=resolve(root,file.path);
