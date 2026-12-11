@@ -1,15 +1,21 @@
 GitHub Actions 帳號／發布範圍核對
 日期：2026-12-12（台北）
 網站／後端版本：20261211-plan-week3-cloud
-狀態：發布範圍核對通過；GitHub 發布授權尚未就緒；未部署。
+狀態：GitHub 私鑰與帳號認證通過；發布權限尚未設定；未部署。
 
-實際查到的問題
-GitHub 的 production 環境執行只讀檢查時，發布流程所引用的
-FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD 取得空值。
-因此未取得 Google 部署身分，不能驗證該帳號的權限，也不能宣稱 Actions 可發布。
-這不是網站程式 properties 遺失。已確認可發布的本機 Google 登入，與 GitHub
-執行時使用的授權不同。沒有讀取、顯示或產生私鑰，也未修改任何雲端權限。
-檢查網址：https://github.com/Elthefang/liftally-site/actions/runs/48822241090
+實際帳號檢查（Secret 設定後更新）
+production 環境已可讀取 FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD。
+Google 認證通過，實際帳號是：
+liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com
+憑證的專案與預期一致。私鑰本身未輸出、未上傳此公開程式庫。
+
+目前發布檢查尚未通過的原因，是新帳號未授予發布角色。
+Hosting、Functions／來源／建置、執行身分 actAs、管理者設定 metadata 的查詢
+均未取得所要求權限；Hosting 讀取回覆 403。此為先略過角色後的預期狀態，
+不是金鑰格式或 Google 登入失敗。
+本次只查詢，沒有修改 IAM、讀取管理者 Secret 內容或執行部署。
+初次檢查未取得 Secret 的歷史紀錄保留；最新結果看 actions-account-check-after-secret.json。
+檢查網址：https://github.com/Elthefang/liftally-site/actions/runs/48822241090/attempts/2
 
 準備發布的兩個單位
 1. 網站 Hosting
@@ -37,19 +43,22 @@ FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD 取得空值。
 - 新增的只讀帳號檢查會在指定 release 分支的稽核檔案變更時執行，沒有部署命令。
 - 沒有執行部署、部署 dry-run、應用程式互動驗收或更改 IAM。
 
-需要決定的發布授權方式
-A. 建議：新增 GitHub 專用短效授權（Workload Identity Federation）。
-   限定此 repository、production 環境、核准分支與發布流程，不存放長期私鑰。
-   設定後再以同一實際身分重跑權限查詢，缺少權限時停止，不自動擴權。
-   此方式尚未獲得選擇確認，因此本次未建立身分、信任關係或權限。
-B. 使用已確認權限的本機 Google 帳號人工發布。
-   不依賴目前缺少授權的 GitHub Actions；GitHub 僅保存可審閱程式與發布紀錄。
+接下來需要的發布權限（尚未授予）
+- 網站 Hosting：讀取指定網站／專案資訊與發布該網站。
+- 獨立管理者 API：讀取與建立／更新指定後端、上傳來源及必要建置操作。
+- 專用執行身分：使用已配置的網站管理者 runtime。
+- 雲端管理者名單：部署時讀取其 metadata 與檢查既有綁定，不需要讀取名單內容。
+
+已按使用者選擇，由使用者將專用發布帳號的 JSON 私鑰直接存入 GitHub。
+模型未接收私鑰。尚未配置上述發布角色；不會直接授予 Owner／Editor，
+也不會為舊版 CLI 的預先查詢直接擴大既有 App 執行身分的使用授權。
+下一步需確認採用的最小發布權限與後端發布方式，再套用並重跑只讀查詢。
 
 重要區分
 發布指令與封存檢查限制「這次會發布什麼」；帳號的 IAM 權限可能比單次指令更廣。
 不能將流程的 --only 篩選，宣稱為帳號只有單一函式的 IAM 權限。
-目前沒有 GitHub 身分可查，因此不能對其最終權限範圍作保證。
+目前已確認 GitHub 身分，但它尚未取得發布權限，不能宣稱已可部署。
 Firebase CLI 13.35.1 另會先查預設 App Engine 身分的 actAs；即使使用專用執行
 身分也須納入發布方式評估，不可為通過查詢而直接擴大既有 App 身分授權。
 
-上述授權選擇與使用者操作驗收完成後，再另行核准部署；目前不會上線。
+發布權限與使用者操作驗收完成後，再另行核准部署；目前不會上線。

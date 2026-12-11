@@ -11,9 +11,11 @@
   "AASAUnchanged": true,
   "cloudRulesDeploymentIncluded": false,
   "appChangesIncluded": false,
-  "githubCredentialAvailable": false,
-  "githubPrincipalVerified": false,
+  "githubCredentialAvailable": true,
+  "githubPrincipalVerified": true,
   "actionsReadyToDeploy": false,
   "cloudIAMChangedByThisAudit": false,
-  "programDeployedByThisAudit": false
+  "programDeployedByThisAudit": false,
+  "githubServiceAccount": "liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com",
+  "blocker": "Publishing service account has not been granted release permissions"
 }
