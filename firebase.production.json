@@ -56,9 +56,29 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/api/admin-wot/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          }
+        ]
       }
     ],
     "rewrites": [
+      {
+        "source": "/api/admin-wot/**",
+        "function": {
+          "functionId": "adminWOT",
+          "region": "us-central1"
+        }
+      },
       {
         "source": "/wot/**",
         "destination": "/wot/index.html"

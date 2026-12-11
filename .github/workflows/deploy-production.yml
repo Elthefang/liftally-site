@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: 'After manual acceptance, type 20261211-plan-week1 to deploy Hosting only'
+        description: 'After manual acceptance, type 20261211-plan-week2-admin to deploy Hosting only'
         required: true
         type: string
+      admin_api_ready:
+        description: 'Confirm the isolated admin API has been deployed and accepted before publishing its Hosting route'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,7 +22,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.inputs.confirm_release == '20261211-plan-week1'
+    if: github.event.inputs.confirm_release == '20261211-plan-week2-admin' && inputs.admin_api_ready == true
     runs-on: ubuntu-latest
     environment: production
     steps:

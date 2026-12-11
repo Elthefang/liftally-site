@@ -56,6 +56,11 @@
       text-decoration: none;
     }
     .hint { margin-top: 16px; font-size: 13px; }
+    .actions { display: grid; gap: 10px; margin-top: 24px; }
+    .actions a { margin-top: 0; overflow-wrap: anywhere; }
+    .actions .secondary { background: #f0f3f2; color: #202321; }
+    .actions .download { background: transparent; color: #727976; padding: 8px; font-size: 14px; }
+    a:focus-visible { outline: 3px solid #202321; outline-offset: 3px; }
     #plan { margin-top: 22px; text-align: left; }
     .day { margin-top: 12px; padding: 14px; border-radius: 15px; background: #f0f3f2; }
     .day h2 { margin: 0 0 10px; font-size: 17px; }
@@ -71,9 +76,15 @@
     <h1 id="title">Shared Weekly Plan</h1>
     <p id="message">Open this link on an iPhone with Liftally installed to view and import the shared plan.</p>
     <section id="plan" aria-live="polite" hidden></section>
-    <a id="saveInBrowser" hidden>Save in browser</a>
-    <a href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&amp;ct=wot_shared_plan&amp;mt=8">Get Liftally on the App Store</a>
-    <p class="hint">After installing, open this same link again in Messages, Mail, or your browser.</p>
+    <div class="actions">
+      <a id="openInApp" hidden>Open in Liftally</a>
+      <a id="saveInBrowser" class="secondary" hidden>Use on website</a>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&amp;ct=wot_shared_plan&amp;mt=8">Get Liftally on the App Store</a>
+    </div>
+    <div id="appHelp" hidden>
+      <p class="hint">If the link stays in your browser, paste it into Insert from Link in Liftally. After installing the app, open this same link again.</p>
+      <p class="hint">Importing saves a copy. Later edits do not automatically update it.</p>
+    </div>
   </main>
   <script src="/firebase/firebase-config.production.js"></script>
   <script>
@@ -106,9 +117,13 @@
         const title = fields.title?.stringValue || 'Shared Weekly Plan';
         renderPlan(title, days);
         const saveInBrowser = document.getElementById('saveInBrowser');
-        saveInBrowser.href = `/wot-planner?import=${encodeURIComponent(shareID)}`;
+        saveInBrowser.href = `/plan-week?import=${encodeURIComponent(shareID)}`;
         saveInBrowser.hidden = false;
-        message.textContent = 'Shared workout plan · open this link in Liftally to import it.';
+        const openInApp = document.getElementById('openInApp');
+        openInApp.href = `https://liftally.app/wot/weekly-plan/${shareID}`;
+        openInApp.hidden = false;
+        document.getElementById('appHelp').hidden = false;
+        message.textContent = 'Preview this plan, then import a copy in Liftally or use it on the web.';
       } catch (error) {
         document.getElementById('title').textContent = 'Plan link unavailable';
         message.textContent = error instanceof Error ? error.message : 'This shared plan could not be opened.';

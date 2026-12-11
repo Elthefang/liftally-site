@@ -1,0 +1,21 @@
+{
+  "functions": [
+    {
+      "source": "admin-wot-functions",
+      "codebase": "admin-wot",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        "tests",
+        ".git",
+        "*.log",
+        "README.txt",
+        "firebase.example.json",
+        "DEPLOYMENT.txt"
+      ],
+      "predeploy": [
+        "node scripts/prepare-admin-wot-release.mjs --check-env"
+      ]
+    }
+  ]
+}

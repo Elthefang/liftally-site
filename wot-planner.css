@@ -134,3 +134,8 @@ button.drop-slot:focus-visible{outline:2px solid var(--accent);outline-offset:-2
 }
 
 .share-link-emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:32px;line-height:1}
+
+.share-app-help{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.share-app-help summary{cursor:pointer;font-weight:600;border-radius:4px}
+.share-app-help summary:focus-visible{outline:2px solid var(--muted);outline-offset:3px}
+.sheet .share-app-help p{font-size:12px;line-height:1.5;margin:10px 0 0}

@@ -1,0 +1,99 @@
+Website administrator API — release preparation, NOT DEPLOYED
+Release: 20261211-plan-week2-admin
+
+Publication units
+1. Hosting: reviewed website assets and one new /api/admin-wot/** rewrite.
+   Existing /wot/** rewrite, AASA, share schema and App Store link stay intact.
+2. Functions: firebase.admin-wot.json targets codebase admin-wot, exporting only
+   adminWOT in us-central1, Node.js 22. It never points at the existing functions/.
+   The separate manual workflow deploys only functions:admin-wot.
+   No push or PR triggers either workflow. Do not use the working repo firebase.json.
+
+Existing services retained
+- Existing geminiProxy and createWOTSharedPlan are called with the signed-in user's
+  token. Their code, models, keys, quotas, deployment and public schema are not changed.
+- New API actions verify token revocation and a private UID allow-list. Empty list
+  denies all access. A public HTTP invoker is needed to receive browser requests;
+  this does NOT authorize callers: the application checks every action.
+- This is a separate service/codebase in the SAME Firebase project. AI usage, public
+  share creation, storage and billing still use existing project resources.
+- Website admin import supports WOT shares and public Facebook Reel captions.
+  It does not download or interpret video/audio. Failed reads offer pasted text.
+- UI entry is the shared Insert from Link field, available for Facebook only after
+  server authorization. Ordinary users keep Liftally-share-only imports.
+
+Settings prepared locally (not uploaded or committed)
+- Approved account's UID allow-list: ignored .env.myappproject-f71fd, mode 0600.
+  Never put it in Hosting, logs, documentation, or the public GitHub repository.
+- GitHub backend workflow expects ADMIN_WOT_UIDS and the existing Firebase deploy
+  credential as repository/environment secrets. No new AI key is required.
+- Dedicated runtime identity fixed in index.cjs:
+  liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com
+  It must exist before release. No account or IAM binding was created by this task.
+
+Cloud setup still required before deployment approval
+1. Read current live Hosting version/config again and compare with the frozen baseline.
+   If another release changed routing/assets, rebase the reviewed package first.
+2. Create the dedicated runtime service account if absent. Assign Firebase Auth
+   user lookup permissions (for revoked-token checks) and Firestore read/write
+   permissions (private API records and public share readback). Do not reuse or
+   change the runtime identity of any existing App service. Give the deployer actAs
+   on this identity. Standard roles to review: roles/firebaseauth.viewer and
+   roles/datastore.user. The latter is database-wide, not collection-level IAM;
+   do not describe this as hard data isolation. Never grant Owner/Editor.
+3. Confirm existing Firestore rules deny browser access to _adminWOTPrivate,
+   including any broad recursive allow. Do not deploy the dirty existing rules file.
+   If the live rules permit it, stop and prepare a minimal separately reviewed fix.
+4. Check existing wildcard Firestore triggers before enabling private-collection TTL.
+   Prepare TTL only on _adminWOTPrivate.expiresAt:
+   gcloud firestore fields ttls update expiresAt --collection-group=_adminWOTPrivate --database='(default)' --project=myappproject-f71fd --enable-ttl
+   This command is documentation only; it has NOT been executed.
+5. Configure GitHub ADMIN_WOT_UIDS privately, production environment approval,
+   deploy permissions and a budget alert. Credentials and cloud setup are pending;
+   the presence of workflow files does not mean they are configured.
+6. Review the dependency lockfile and any organization-required dependency audit.
+   No test suite or interactive acceptance was run for this preparation.
+
+Private retention / cost controls
+- Private source text, draft and request-state documents expire 30 days after their
+  last saved update (request state uses creation time). Expired data is not returned
+  by the API even if TTL deletion has not completed. Physical deletion requires
+  the cloud TTL policy and is asynchronous, usually within about 24 hours.
+- Daily usage ledgers expire 7 days after their UTC ledger date.
+- Local preview files are separate and are not governed by cloud TTL.
+- Public WOT snapshots keep their existing lifecycle; this task adds no deletion
+  policy to public shares or any App collection.
+- AI: 30 attempts/admin/day, 100 total/day; source reads: 100/admin/day, 500 total/day.
+  One active generation/admin; function minInstances 0, maxInstances 2, concurrency 10.
+  These are request controls, not a hard monetary spending cap.
+- Do not log source text, tokens, UID allow-lists, or complete request payloads.
+
+Release order after explicit approval (nothing runs automatically)
+A. In the isolated release worktree, prepare the environment from private settings,
+   run the offline manifest/configuration check, and install locked backend packages.
+B. Deploy the NEW admin codebase only, with firebase.admin-wot.json and
+   --only functions:admin-wot. Review the planned function name before confirming.
+C. User checks administrator/non-admin access and real source -> draft -> confirmed
+   WOT share. A created share is a real public snapshot; obtain user acceptance.
+D. Publish the reviewed Hosting package only using firebase.production.json.
+   Backend-ready acknowledgement is required by the separate Hosting workflow.
+E. User verifies web preview and import in the installed App. Website-source review
+   confirms route compatibility; the current App Store binary is not verified here.
+
+Rollback
+- Restore the previously captured Hosting version to restore the old API route map.
+- Set ADMIN_WOT_ENABLED=false on this isolated function and redeploy ONLY
+  functions:admin-wot to lock access. Do not alter existing services or public links.
+- A backend rollback does not automatically roll back public shares already created.
+
+Sharing language
+Use the canonical https://liftally.app/wot/weekly-plan/<id> with no added query/hash.
+The App can preview and import an independent copy. Later edits do not sync.
+After downloading, reopen the same link; do not promise automatic post-install import.
+If the browser keeps the link, use Insert from Link inside Liftally.
+
+Reference documentation
+https://firebase.google.com/docs/functions/organize-functions
+https://firebase.google.com/docs/functions/manage-functions
+https://firebase.google.com/docs/functions/config-env
+https://firebase.google.com/docs/firestore/ttl
