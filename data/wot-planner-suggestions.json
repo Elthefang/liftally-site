@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "exercises": [
+    {
+      "id": "bench-press",
+      "name": "Bench Press",
+      "group": "chest"
+    },
+    {
+      "id": "incline-dumbbell-press",
+      "name": "Incline Dumbbell Press",
+      "group": "chest"
+    },
+    {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press",
+      "group": "chest"
+    },
+    {
+      "id": "cable-fly",
+      "name": "Cable Fly",
+      "group": "chest"
+    },
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "group": "chest"
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Lat Pulldown",
+      "group": "back"
+    },
+    {
+      "id": "seated-row",
+      "name": "Seated Row",
+      "group": "back"
+    },
+    {
+      "id": "barbell-row",
+      "name": "Barbell Row",
+      "group": "back"
+    },
+    {
+      "id": "one-arm-dumbbell-row",
+      "name": "One-Arm Dumbbell Row",
+      "group": "back"
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-Up",
+      "group": "back"
+    },
+    {
+      "id": "squat",
+      "name": "Squat",
+      "group": "legs"
+    },
+    {
+      "id": "split-squat",
+      "name": "Split Squat",
+      "group": "legs"
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg Press",
+      "group": "legs"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "group": "legs"
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg Extension",
+      "group": "legs"
+    },
+    {
+      "id": "calf-raise",
+      "name": "Calf Raise",
+      "group": "legs"
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "group": "hamstrings"
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian Deadlift",
+      "group": "hamstrings"
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "group": "hamstrings"
+    },
+    {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl",
+      "group": "hamstrings"
+    },
+    {
+      "id": "single-leg-romanian-deadlift",
+      "name": "Single-Leg Romanian Deadlift",
+      "group": "hamstrings"
+    },
+    {
+      "id": "bicep-curl",
+      "name": "Bicep Curl",
+      "group": "arms"
+    },
+    {
+      "id": "hammer-curl",
+      "name": "Hammer Curl",
+      "group": "arms"
+    },
+    {
+      "id": "cable-curl",
+      "name": "Cable Curl",
+      "group": "arms"
+    },
+    {
+      "id": "triceps-pushdown",
+      "name": "Triceps Pushdown",
+      "group": "arms"
+    },
+    {
+      "id": "overhead-triceps-extension",
+      "name": "Overhead Triceps Extension",
+      "group": "arms"
+    },
+    {
+      "id": "overhead-press",
+      "name": "Overhead Press",
+      "group": "shoulders"
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "name": "Dumbbell Shoulder Press",
+      "group": "shoulders"
+    },
+    {
+      "id": "lateral-raise",
+      "name": "Lateral Raise",
+      "group": "shoulders"
+    },
+    {
+      "id": "rear-delt-fly",
+      "name": "Rear Delt Fly",
+      "group": "shoulders"
+    },
+    {
+      "id": "face-pull",
+      "name": "Face Pull",
+      "group": "shoulders"
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "group": "core"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead Bug",
+      "group": "core"
+    },
+    {
+      "id": "cable-crunch",
+      "name": "Cable Crunch",
+      "group": "core"
+    },
+    {
+      "id": "hanging-knee-raise",
+      "name": "Hanging Knee Raise",
+      "group": "core"
+    }
+  ]
+}

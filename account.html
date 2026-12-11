@@ -27,6 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=ui-20261207" />
   <style>
+    [hidden] { display: none !important; }
     .account-hero {
       padding: clamp(56px, 8vw, 88px) 0 28px;
     }
@@ -322,7 +323,7 @@
         </button>
         <ul class="nav-links">
           <li><a class="nav-link" href="/">Home</a></li>
-          <li><a class="nav-link" href="/weight-class-explorer">Weight Class Explorer</a></li>
+          <li><a class="nav-link" href="/weight-class-explorer">Weight Class Explorer</a></li><li><a class="nav-link" href="/plan-week">Plan Week</a></li>
           <li><a class="nav-link" href="/request-access">Contact</a></li>
         </ul>
         <a class="btn btn-primary site-download" href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&ct=site_account&mt=8" target="_blank" rel="noopener" data-gtag="download_liftally" data-propagate-utm="true">Download</a>
@@ -341,26 +342,12 @@
 
     <section class="container account-grid" aria-label="Account and saved snapshots">
       <aside class="account-card">
-        <p class="eyebrow">Liftally Account</p>
-        <h2 id="accountPanelTitle">Save with an account</h2>
-        <p id="accountPanelCopy">Continue as a guest for quick testing, or sign in to keep snapshots under the same profile.</p>
+        <h2 id="accountPanelTitle">Your account</h2>
+        <p id="accountPanelCopy">Sign in on Home to access your saved snapshots.</p>
         <p class="status-line" id="accountStatus" aria-live="polite">Loading account service...</p>
-
-        <form class="account-form" id="accountForm">
-          <label>
-            <span>Email</span>
-            <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-          </label>
-          <label>
-            <span>Password</span>
-            <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6+ characters" />
-          </label>
-        </form>
-
         <div class="account-actions">
-          <button class="btn btn-primary" type="button" id="guestButton">Continue as Guest</button>
-          <button class="btn btn-secondary" type="button" id="createAccountButton">Create Account</button>
-          <button class="btn btn-secondary" type="button" id="signInButton">Sign In</button>
+          <a class="btn btn-primary" id="accountHomeSignIn" href="/?sign-in=1&amp;returnTo=account">Sign in</a>
+          <button class="btn btn-secondary" type="button" id="guestButton">Continue as Guest</button>
           <button class="btn btn-secondary" type="button" id="signOutButton" hidden>Log Out</button>
         </div>
       </aside>
@@ -459,15 +446,11 @@
     const latestTotal = document.getElementById('latestTotal');
     const latestDots = document.getElementById('latestDots');
     const latestClass = document.getElementById('latestClass');
-    const emailInput = document.getElementById('accountEmail');
-    const passwordInput = document.getElementById('accountPassword');
+    const accountHomeSignIn = document.getElementById('accountHomeSignIn');
     const guestButton = document.getElementById('guestButton');
-    const createAccountButton = document.getElementById('createAccountButton');
-    const signInButton = document.getElementById('signInButton');
     const signOutButton = document.getElementById('signOutButton');
     const accountPanelTitle = document.getElementById('accountPanelTitle');
     const accountPanelCopy = document.getElementById('accountPanelCopy');
-    const accountForm = document.getElementById('accountForm');
 
     const charts = {
       totalKg: document.getElementById('totalChart'),
@@ -488,17 +471,15 @@
     }
 
     function setBusy(isBusy) {
-      [guestButton, createAccountButton, signInButton, signOutButton].forEach((button) => {
+      [guestButton, signOutButton].forEach((button) => {
         button.disabled = isBusy;
       });
     }
 
     function updateControls(user) {
       const signedIn = Boolean(user && !user.isAnonymous);
-      accountForm.hidden = signedIn;
+      accountHomeSignIn.hidden = signedIn;
       guestButton.hidden = signedIn;
-      createAccountButton.hidden = signedIn;
-      signInButton.hidden = signedIn;
       signOutButton.hidden = !signedIn;
       signOutButton.disabled = !signedIn;
 
@@ -508,20 +489,12 @@
         return;
       }
 
-      accountPanelTitle.textContent = user && user.isAnonymous ? 'Guest session' : 'Save with an account';
+      accountPanelTitle.textContent = user && user.isAnonymous ? 'Guest session' : 'Your account';
       accountPanelCopy.textContent = user && user.isAnonymous
-        ? 'Create an account or sign in to keep future snapshots under the same profile.'
-        : 'Continue as a guest for quick testing, or sign in to keep snapshots under the same profile.';
-      createAccountButton.textContent = user && user.isAnonymous ? 'Save With Account' : 'Create Account';
+        ? 'Sign in on Home to keep future snapshots under the same profile.'
+        : 'Sign in on Home to access your saved snapshots.';
     }
 
-    function credentials() {
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
-      if (!email || !password) throw new Error('Email and password are required.');
-      if (password.length < 6) throw new Error('Password must be at least 6 characters.');
-      return { email, password };
-    }
 
     function formatNumber(value, digits = 1) {
       const numeric = Number(value);
@@ -685,42 +658,6 @@
       }
     }
 
-    async function createAccount() {
-      if (!window.liftallyBackend || typeof window.liftallyBackend.createAccountWithEmail !== 'function') return;
-      setBusy(true);
-      setStatus(accountStatus, 'Creating account...');
-      try {
-        const { email, password } = credentials();
-        const user = await window.liftallyBackend.createAccountWithEmail(email, password);
-        passwordInput.value = '';
-        setStatus(accountStatus, userLabel(user));
-        updateControls(user);
-        await loadSnapshots();
-      } catch (error) {
-        setStatus(accountStatus, `Account could not be created: ${error.code || error.message}`, true);
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    async function signIn() {
-      if (!window.liftallyBackend || typeof window.liftallyBackend.signInWithEmail !== 'function') return;
-      setBusy(true);
-      setStatus(accountStatus, 'Signing in...');
-      try {
-        const { email, password } = credentials();
-        const user = await window.liftallyBackend.signInWithEmail(email, password);
-        passwordInput.value = '';
-        setStatus(accountStatus, userLabel(user));
-        updateControls(user);
-        await loadSnapshots();
-      } catch (error) {
-        setStatus(accountStatus, `Sign in failed: ${error.code || error.message}`, true);
-      } finally {
-        setBusy(false);
-      }
-    }
-
     async function signOut() {
       if (!window.liftallyBackend || typeof window.liftallyBackend.signOut !== 'function') return;
       setBusy(true);
@@ -738,13 +675,7 @@
       }
     }
 
-    document.getElementById('accountForm').addEventListener('submit', (event) => {
-      event.preventDefault();
-      signIn();
-    });
     guestButton.addEventListener('click', continueAsGuest);
-    createAccountButton.addEventListener('click', createAccount);
-    signInButton.addEventListener('click', signIn);
     signOutButton.addEventListener('click', signOut);
 
     window.addEventListener('liftally-backend-ready', () => {
@@ -779,6 +710,6 @@
     renderSnapshots([]);
     updateControls(null);
   </script>
-  <script src="site.js?v=ui-20261207"></script>
+  <script src="site.js?v=auth-20261210-1"></script>
 </body>
 </html>

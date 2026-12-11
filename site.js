@@ -60,7 +60,7 @@
       if (signIn) signIn.hidden = signedIn;
       if (signOut) signOut.hidden = !signedIn;
     };
-    signIn?.addEventListener('click', () => { window.location.href = '/account'; });
+    signIn?.addEventListener('click', () => { window.location.href = '/?sign-in=1&returnTo=account'; });
     signOut?.addEventListener('click', async () => {
       if (!window.liftallyBackend?.signOut) return;
       signOut.disabled = true;

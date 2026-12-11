@@ -1,0 +1,9 @@
+Plan Week release preparation — NOT DEPLOYED
+
+Website scope: Plan Week, suggested/imported chips, day search, saved-link card, sticky day board, Home sign-in return paths, Plan Week navigation, Compare with label spacing.
+Existing WOT route retained. App, existing backend and rules excluded.
+
+Manual acceptance remains with the user.
+Admin video import is still local-only; Hosting alone does not provide /api/admin-wot.
+
+GitHub target: independent release branch and draft PR, no automatic deployment on push.

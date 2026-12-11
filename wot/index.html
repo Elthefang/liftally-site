@@ -15,6 +15,7 @@
       font-synthesis: none;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       min-height: 100vh;
       margin: 0;
@@ -59,7 +60,9 @@
     .day { margin-top: 12px; padding: 14px; border-radius: 15px; background: #f0f3f2; }
     .day h2 { margin: 0 0 10px; font-size: 17px; }
     .exercise { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
-    .target { color: #727976; white-space: nowrap; }
+    .exercise > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .target { color: #727976; max-width: 55%; flex-shrink: 0; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+    h1, .day h2 { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -68,6 +71,7 @@
     <h1 id="title">Shared Weekly Plan</h1>
     <p id="message">Open this link on an iPhone with Liftally installed to view and import the shared plan.</p>
     <section id="plan" aria-live="polite" hidden></section>
+    <a id="saveInBrowser" hidden>Save in browser</a>
     <a href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&amp;ct=wot_shared_plan&amp;mt=8">Get Liftally on the App Store</a>
     <p class="hint">After installing, open this same link again in Messages, Mail, or your browser.</p>
   </main>
@@ -93,14 +97,17 @@
         const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/wotSharedPlans/${shareID}?key=${encodeURIComponent(config.apiKey)}`;
         const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error('This shared plan could not be found. Ask the sender to share it again.');
-        const document = await response.json();
-        const fields = document.fields || {};
+        const sharedDocument = await response.json();
+        const fields = sharedDocument.fields || {};
         if (fields.schemaVersion?.integerValue !== '1' || !Array.isArray(fields.days?.arrayValue?.values)) {
           throw new Error('This shared plan uses an unsupported format.');
         }
         const days = fields.days.arrayValue.values;
         const title = fields.title?.stringValue || 'Shared Weekly Plan';
         renderPlan(title, days);
+        const saveInBrowser = document.getElementById('saveInBrowser');
+        saveInBrowser.href = `/wot-planner?import=${encodeURIComponent(shareID)}`;
+        saveInBrowser.hidden = false;
         message.textContent = 'Shared workout plan · open this link in Liftally to import it.';
       } catch (error) {
         document.getElementById('title').textContent = 'Plan link unavailable';
@@ -128,7 +135,16 @@
           name.textContent = exercise.displayName?.stringValue || 'Exercise';
           row.append(name);
           const sets = exercise.targetSets?.integerValue;
-          const reps = exercise.targetReps?.integerValue;
+          const fixedReps = exercise.targetReps?.integerValue;
+          const minimum = exercise.targetRepsMin?.integerValue;
+          const maximum = exercise.targetRepsMax?.integerValue;
+          const perSet = exercise.targetRepsBySet?.arrayValue?.values;
+          const descending = exercise.targetRangeDescending?.booleanValue === true;
+          const reps = Array.isArray(perSet) && perSet.length
+            ? perSet.map(value => value.integerValue).join('/')
+            : minimum !== undefined && maximum !== undefined
+              ? minimum === maximum ? minimum : descending ? `${maximum}–${minimum}` : `${minimum}–${maximum}`
+              : fixedReps;
           const targetParts = [];
           if (sets !== undefined && reps !== undefined) targetParts.push(`${sets} × ${reps}`);
           else {

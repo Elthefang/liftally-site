@@ -5656,6 +5656,7 @@
     .input-comparison-details > summary { min-height:44px; padding:10px 0; color:var(--text-secondary-on-dark); cursor:pointer; font-size:.9375rem; }
     .input-comparison-details .dataset-options { display:grid; grid-template-columns:1fr; }
     .input-comparison-details .competition-event-note { color:var(--text-secondary-on-dark); }
+    .standard-field > legend.field-label { padding:0 0 10px; }
     .comparison-source-select { box-sizing:border-box; width:100%; min-width:0; min-height:48px; padding:12px; border:1px solid var(--border-default); border-radius:8px; background:var(--surface-dark-strong); color:var(--text-on-dark); font:inherit; }
     .comparison-source-select option, .comparison-source-select optgroup { background:#262d29; color:#f5f5f2; }
     .comparison-source-select:focus-visible { outline:2px solid var(--focus-ring); outline-offset:3px; }
@@ -5993,7 +5994,7 @@
         </button>
         <ul class="nav-links">
           <li><a class="nav-link" href="/">Home</a></li>
-          <li><a class="nav-link is-active" href="/weight-class-explorer" aria-current="page">Weight Class Explorer</a></li>
+          <li><a class="nav-link is-active" href="/weight-class-explorer" aria-current="page">Weight Class Explorer</a></li><li><a class="nav-link" href="/plan-week">Plan Week</a></li>
           <li><a class="nav-link" href="/request-access">Contact</a></li>
           <li><a class="nav-link nav-download-link" href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&ct=site_weight_class_explorer&mt=8" target="_blank" rel="noopener" data-gtag="download_liftally" data-propagate-utm="true">Download</a></li>
         </ul>
@@ -6166,7 +6167,7 @@
               <legend class="field-label">Compare with</legend>
               <label class="sr-only" for="comparisonSource">Comparison source</label>
               <select class="comparison-source-select" id="comparisonSource" name="standard" aria-describedby="comparisonSourceNote selectedSourceAvailability">
-                <option value="auto">Auto · Choose for me</option>
+                <option value="auto">Choose for me</option>
                 <optgroup label="Common comparisons">
                   <option value="ipf">IPF family</option>
                   <option value="usapl">USAPL</option>

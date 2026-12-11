@@ -1,48 +1,46 @@
-name: Deploy production site
+name: Deploy approved website Hosting
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: 'After manual acceptance, type 20261211-plan-week1 to deploy Hosting only'
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: liftally-production-deploy
-  cancel-in-progress: true
+  group: liftally-production-hosting
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.event.inputs.confirm_release == '20261211-plan-week1'
     runs-on: ubuntu-latest
     environment: production
-
     steps:
-      - name: Check out source
+      - name: Check out selected release commit
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Build production bundle
+      - name: Package the reviewed website files
         run: node scripts/build-production.mjs
-
       - name: Authenticate to Firebase
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
         run: |
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           test -s "$RUNNER_TEMP/firebase-service-account.json"
-
-      - name: Deploy Firebase Hosting and Firestore configuration
+      - name: Deploy Hosting only
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
         run: >-
           npx --yes firebase-tools@13.35.1 deploy
-          --only hosting,firestore
+          --only hosting
           --config firebase.production.json
           --project myappproject-f71fd
           --non-interactive

@@ -130,7 +130,7 @@ globalThis.LIFTALLY_ZH_HANT = {
   "Deadlift": "硬舉",
   "Compare with": "比較來源",
   "Comparison source": "比較資料來源",
-  "Auto · Choose for me": "自動選擇比較來源",
+  "Choose for me": "幫我選擇",
   "Common comparisons": "常用比較",
   "IPF family": "IPF 體系",
   "Retry availability": "重新查詢可用資料",

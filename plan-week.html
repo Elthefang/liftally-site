@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Build a training plan with Liftally. Arrange training days, edit sets and reps, and save a draft on this device.">
+  <title>Plan Week · Liftally</title>
+  <link rel="canonical" href="https://liftally.app/plan-week">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="wot-planner.css?v=20261211-popup-save1">
+  <script src="/wot-share-actions.js?v=20261211-1" defer></script>
+  <script src="wot-chip-gestures.js?v=20261211-hold1" defer></script>
+  <script src="wot-planner.js?v=20261211-popup-save1" defer></script>
+  <link rel="stylesheet" href="/plan-week-admin.css?v=20261211-1">
+  <script type="module" src="/plan-week-admin.js?v=20261211-inline1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#planner">Skip to planner</a>
+  <div class="workspace">
+    <div class="brand-row">
+      <a class="brand" href="/" aria-label="Liftally home"><img src="images/logo.png" alt="" width="28" height="28"><span>LIFTALLY</span></a>
+      <nav class="planner-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/weight-class-explorer">Weight Class Explorer</a><a href="/plan-week" aria-current="page">Plan Week</a></nav>
+    </div>
+    <div class="planner-tools"><a id="planWeekSignIn" href="/?sign-in=1&amp;returnTo=plan-week">Sign in</a></div>
+    <section id="videoImportPanel" aria-label="Video to plan" hidden><div class="video-import-actions"><button id="backToPlanner" class="text-button" type="button">Back to Plan Week</button><span id="videoImportStatus" role="status"></span></div><div id="videoImportContent"></div></section>
+    <main id="planner" class="planner-shell">
+      <div id="plannerBoard" class="planner-board">
+      <header class="planner-header">
+        <button id="cancel" class="text-button" type="button">Cancel</button>
+        <h1 id="pageTitle">Plan Week</h1>
+        <button id="save" class="text-button accent" type="button" disabled>Save draft</button>
+      </header>
+      <div class="editor-card planner-board-card">
+        <div class="plan-title-row">
+          <label class="sr-only" for="planName">Plan name</label>
+          <input id="planName" class="plan-name" value="New Plan" maxlength="80" autocomplete="off" placeholder="Plan name">
+          <button id="viewToggle" class="icon-button" type="button" aria-label="Show detailed plan" aria-pressed="false" title="Show detailed plan"></button>
+          <button id="help" class="icon-button help-button" type="button" aria-label="How to use the planner" title="How to use the planner">?</button>
+        </div>
+        <p id="planNameError" class="field-error" hidden></p>
+        <section aria-label="Training days">
+          <p id="reorderHint" class="reorder-hint" hidden>Drag days to reorder, or use the arrow buttons.</p>
+          <div id="days" class="days" aria-label="Training day cards"></div>
+          <div class="plan-summary"><span id="dirtyState" class="dirty-state"></span></div>
+        </section>
+      </div>
+      </div>
+      <div class="editor-card planner-library">
+        <section id="suggestionsSection" class="suggestions-section" aria-labelledby="suggestionsTitle">
+          <div class="suggestions-header">
+            <h2 id="suggestionsTitle">Suggested exercises</h2>
+            <div id="searchField" class="search-field" hidden>
+              <label class="sr-only" for="search">Search suggestions</label>
+              <input id="search" type="search" placeholder="Search suggestions" autocomplete="off">
+              <button id="closeSearch" type="button" class="icon-button" aria-label="Close search">×</button>
+            </div>
+            <button id="searchToggle" class="icon-button" type="button" aria-label="Search suggestions" title="Search suggestions"></button>
+          </div>
+          <div id="suggestionGroups" class="suggestion-groups" role="group" aria-label="Filter exercises by muscle group" hidden></div>
+          <span id="suggestionCount" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+          <div id="suggestions" class="suggestions" aria-label="Suggested exercises"></div>
+          <div class="suggestions-footer"><span id="removalHint" class="removal-hint" hidden>Drop here to remove</span></div>
+        </section>
+        <section class="plan-links" aria-labelledby="insertLinkTitle">
+          <h2 id="insertLinkTitle">Insert from Link</h2>
+          <form id="insertLinkForm" novalidate>
+            <label class="sr-only" for="workoutLink">Workout link</label>
+            <div class="link-input-row"><input id="workoutLink" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste Liftally workout link" aria-describedby="importLinkError"><button id="previewLink" class="link-submit" type="submit" aria-label="Import shared plan" title="Import shared plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button></div>
+            <p id="importLinkError" class="field-error" role="alert" hidden></p>
+          </form>
+          <div id="importPreview" class="import-preview" hidden></div>
+          <div id="importedGroups" class="imported-groups" aria-label="Imported workout groups" hidden></div>
+        </section>
+      </div>
+      <footer class="draft-footer"><span class="device-icon" aria-hidden="true"></span><span id="storageStatus">No saved draft yet</span></footer>
+      <div id="notice" class="notice" role="alert" hidden></div>
+    </main>
+  </div>
+  <p id="chipGestureHelp" class="sr-only">Hold still briefly to drag. Swipe to scroll. Press Enter to edit or add; press Shift+Enter for movement options.</p>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+  <noscript><p class="noscript">Turn on JavaScript to edit and save a local training plan.</p></noscript>
+</body>
+</html>
