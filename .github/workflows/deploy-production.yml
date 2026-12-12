@@ -40,6 +40,7 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
         run: |
+          umask 077
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           test -s "$RUNNER_TEMP/firebase-service-account.json"
       - name: Deploy Hosting only
@@ -51,3 +52,6 @@ jobs:
           --config firebase.production.json
           --project myappproject-f71fd
           --non-interactive
+      - name: Remove temporary deployment credential
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"

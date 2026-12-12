@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm_release:
-        description: 'After approval, type 20261211-plan-week3-cloud; deploys only the NEW admin-wot codebase'
+        description: 'After separate deployment approval, type 20261211-plan-week3-cloud; privately creates only adminWOT'
         required: true
         type: string
       cloud_setup_confirmed:
@@ -39,21 +39,22 @@ jobs:
       - name: Install locked backend dependencies without lifecycle scripts
         working-directory: admin-wot-functions
         run: npm ci --ignore-scripts --no-audit --no-fund --engine-strict
+      - name: Install the reviewed Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          version: '593.0.0'
       - name: Authenticate deployment
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
         run: |
+          umask 077
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
           test -s "$RUNNER_TEMP/firebase-service-account.json"
-      - name: Deploy only the isolated administrator codebase
+          gcloud auth activate-service-account liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com --key-file="$RUNNER_TEMP/firebase-service-account.json" --project=myappproject-f71fd --quiet
+      - name: Privately create only the approved new administrator function
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
-        run: >-
-          npx --yes firebase-tools@13.35.1 deploy
-          --only functions:admin-wot:adminWOT
-          --config firebase.admin-wot.json
-          --project myappproject-f71fd
-          --non-interactive
+        run: node scripts/publish-admin-wot.cjs --confirm-release=20261211-plan-week3-cloud
       - name: Remove temporary deployment credential
         if: always()
         run: rm -f "$RUNNER_TEMP/firebase-service-account.json"

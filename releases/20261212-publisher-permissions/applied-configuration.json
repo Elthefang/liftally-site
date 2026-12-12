@@ -1,0 +1,22 @@
+{
+  "planSHA256": "2748d949a7a35d197fed025945eb393a3cddbe483a93c90daaf6fe264b00486e",
+  "publisher": "liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com",
+  "customRoles": 6,
+  "bindings": 9,
+  "newResources": 3,
+  "originalProjectBindingsPreserved": true,
+  "publisherProjectRoles": [
+    "projects/myappproject-f71fd/roles/websiteReleaseCreator"
+  ],
+  "sourceBucketEmpty": true,
+  "imageRepositoryEmpty": true,
+  "noOwnerOrEditor": true,
+  "appIdentityAccessGranted": false,
+  "existingFunctionUpdateDeleteGranted": false,
+  "secretPayloadReadGranted": false,
+  "programDeployed": false,
+  "codeUploaded": false,
+  "configuredAt": "2026-12-12T09:47:45.645Z",
+  "githubReadOnlyCheck": "PENDING",
+  "userApprovedExactScope": true
+}

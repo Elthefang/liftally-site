@@ -2,6 +2,7 @@
 import {readFile,lstat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve,join,sep} from 'node:path';
+import {createRequire} from 'node:module';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const releaseID='20261211-plan-week3-cloud';
 const load=async name=>JSON.parse(await readFile(join(root,name),'utf8'));
@@ -37,10 +38,16 @@ for(const file of admin.files){
 }
 const index=await readFile(join(root,'admin-wot-functions/index.cjs'),'utf8');
 requireCondition(JSON.stringify([...index.matchAll(/\bexports\.([A-Za-z0-9_]+)\s*=/g)].map(x=>x[1]))==='["adminWOT"]','The isolated codebase may export only adminWOT.');
-for(const [file,only,config]of [['deploy-production.yml','hosting','firebase.production.json'],['deploy-admin-wot.yml','functions:admin-wot:adminWOT','firebase.admin-wot.json']]){
+for(const [file,only,config]of [['deploy-production.yml','hosting','firebase.production.json'],['deploy-admin-wot.yml',null,null]]){
  const workflow=await readFile(join(root,'.github/workflows',file),'utf8');
  requireCondition(workflow.includes('workflow_dispatch:')&&!/^\s+(push|pull_request|schedule):/m.test(workflow),'Production deployment must remain manual-only.');
- requireCondition(workflow.includes('--only '+only+'\n')&&workflow.includes('--config '+config+'\n')&&workflow.includes('--project myappproject-f71fd\n'),'Unexpected production deployment target.');
+ if(only)requireCondition(workflow.includes('--only '+only+'\n')&&workflow.includes('--config '+config+'\n')&&workflow.includes('--project myappproject-f71fd\n'),'Unexpected production deployment target.');
+ else requireCondition(workflow.includes('node scripts/publish-admin-wot.cjs --confirm-release='+releaseID)&&!workflow.includes('firebase-tools@13.35.1 deploy'),'Unexpected admin publication method.');
  requireCondition(!workflow.includes('--force'),'Force deployment is not allowed.');
 }
-console.log('Publication boundary verified: 189 website files, retained WOT/AASA, only admin-wot:adminWOT; no deployment performed.');
+const {buildArgs}=createRequire(import.meta.url)('./publish-admin-wot.cjs');
+const args=buildArgs();
+requireCondition(args.slice(0,3).join(' ')==='functions deploy adminWOT','Only adminWOT may be created.');
+for(const required of ['--gen2','--project=myappproject-f71fd','--region=us-central1','--no-allow-unauthenticated','--service-account=liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com','--build-service-account=projects/myappproject-f71fd/serviceAccounts/liftally-admin-wot-build@myappproject-f71fd.iam.gserviceaccount.com','--stage-bucket=liftally-admin-wot-source-249334657422','--docker-repository=projects/myappproject-f71fd/locations/us-central1/repositories/liftally-admin-wot','--set-secrets=ADMIN_WOT_UIDS=ADMIN_WOT_UIDS:1'])requireCondition(args.includes(required),'Admin create boundary changed: '+required);
+requireCondition(args.includes('--source='+join(root,'dist/admin-wot-release-'+releaseID,'admin-wot-functions')),'Backend source must be the pinned package.');
+console.log('Publication boundary verified: 189 website files, retained WOT/AASA, private first creation of adminWOT only; no deployment performed.');

@@ -34,3 +34,11 @@ jobs:
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
         run: node scripts/verify-release-permissions.cjs
+      - name: Save non-secret permission audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-permission-audit
+          path: ${{ runner.temp }}/liftally-publisher-audit.json
+          if-no-files-found: warn
+          retention-days: 7
