@@ -1,0 +1,51 @@
+{
+  "publisherExists": true,
+  "publisherEnabled": true,
+  "publisherProjectRoles": [],
+  "proposedNewResources": {
+    "buildAccount": {
+      "status": 404,
+      "exists": false
+    },
+    "sourceBucket": {
+      "status": 404,
+      "exists": false
+    },
+    "artifactRepository": {
+      "status": 404,
+      "exists": false
+    }
+  },
+  "proposedCustomRoles": {
+    "websiteReleaseCreator": {
+      "status": 404,
+      "exists": false
+    },
+    "websiteReleaseActAs": {
+      "status": 404,
+      "exists": false
+    },
+    "websiteReleaseSourceUpload": {
+      "status": 404,
+      "exists": false
+    },
+    "websiteReleaseSourceRead": {
+      "status": 404,
+      "exists": false
+    },
+    "websiteReleaseArtifactRead": {
+      "status": 404,
+      "exists": false
+    },
+    "websiteReleaseSecretMetadata": {
+      "status": 404,
+      "exists": false
+    }
+  },
+  "permissionQueryStatus": 200,
+  "customRoleCount": 6,
+  "bindingCount": 9,
+  "cloudMutationsPerformed": false,
+  "approvalStatus": "PENDING",
+  "checkedAt": "2026-12-12T09:34:52.005Z"
+}

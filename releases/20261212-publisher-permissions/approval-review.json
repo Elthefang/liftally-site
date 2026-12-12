@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "status": "REJECTED_BEFORE_EXECUTION",
+  "action": "Apply custom IAM roles/bindings and create dedicated build identity, private source bucket and artifact repository",
+  "reviewReason": "Specific project-level role and new-resource scope had not yet been explicitly approved; first present and confirm the exact permission list.",
+  "cloudMutationsPerformed": false,
+  "deploymentPerformed": false,
+  "nextStep": "User confirmation of APPROVAL-SCOPE.txt and permission-plan.json is required before retrying the same approved scope."
+}
