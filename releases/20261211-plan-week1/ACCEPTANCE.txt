@@ -1,0 +1,21 @@
+Plan Week release: 20261211-plan-week1
+Status: PREPARED ONLY. Not deployed; manual acceptance belongs to the user.
+
+Scope: verified current live website plus approved planner/navigation changes.
+The release manifest pins each Hosting asset by SHA-256. Existing WOT rewrite
+and universal-link file are retained. Existing functions and rules are unchanged.
+The build script includes only manifest-listed website assets.
+GitHub production workflow is manual-only and deploys --only hosting.
+No push or PR event deploys this branch.
+
+Before production:
+1. Confirm latest desktop/mobile planner changes and long-press dragging.
+2. Confirm real sign-in, Save -> popup Saved animation -> verified link,
+   copy/social sharing and opening the resulting link on web/App.
+3. Confirm scope for admin video import. Its API currently exists only in local
+   preview; this Hosting-only release does not deploy an admin backend or API
+   rewrite. The ordinary planner remains available; admin import fails closed.
+4. Review the draft PR and explicit Hosting-only deployment configuration.
+
+Excluded: App, local private settings/drafts, existing backend changes,
+Firestore/Storage rules, unrelated working-tree changes, automatic deployment.

@@ -1,0 +1,60 @@
+name: Deploy isolated website administrator API
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: 'After separate deployment approval, type 20261211-plan-week3-cloud; privately creates only adminWOT'
+        required: true
+        type: string
+      cloud_setup_confirmed:
+        description: 'Confirm dedicated runtime identity, private access rules, retention and budget setup'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liftally-production-admin-wot
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.inputs.confirm_release == '20261211-plan-week3-cloud' && inputs.cloud_setup_confirmed == true
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out approved release commit
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify approved publication boundaries
+        run: node scripts/verify-release-scope.mjs
+      - name: Check reviewed backend manifest and private configuration
+        run: node scripts/prepare-admin-wot-release.mjs --check-env
+      - name: Install locked backend dependencies without lifecycle scripts
+        working-directory: admin-wot-functions
+        run: npm ci --ignore-scripts --no-audit --no-fund --engine-strict
+      - name: Install the reviewed Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          version: '593.0.0'
+      - name: Authenticate deployment
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
+        run: |
+          umask 077
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
+          test -s "$RUNNER_TEMP/firebase-service-account.json"
+          gcloud auth activate-service-account liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com --key-file="$RUNNER_TEMP/firebase-service-account.json" --project=myappproject-f71fd --quiet
+      - name: Privately create only the approved new administrator function
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
+        run: node scripts/publish-admin-wot.cjs --confirm-release=20261211-plan-week3-cloud
+      - name: Remove temporary deployment credential
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"

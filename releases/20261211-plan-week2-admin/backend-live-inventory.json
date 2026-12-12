@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-11",
+  "project": "myappproject-f71fd",
+  "operation": "read-only functions inventory",
+  "existingFunctions": [
+    {
+      "id": "appStoreServerNotifications",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "beginCommunityPublish",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "cancelCommunityPublish",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "cleanupLateCommunityMedia",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "cleanupLateLegacyMedia",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "commitCommunityPublish",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "createWOTSharedPlan",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "emailFeedbackNotification",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "emailHeroBoardReportNotification",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "geminiProxy",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "getPremiumAppAccountToken",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "notifyQuickBenchmarkFeedback",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "recoverAccountDeletion",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "repairHeroBoardPostRemoval",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "requestAccountDeletion",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "resolveGuestAITrainerTrial",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "syncHeroBoardVoteAggregates",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "syncStoreKitPremiumEntitlement",
+      "region": "us-central1",
+      "platform": "gcfv2"
+    },
+    {
+      "id": "enqueueDeletedAccountCleanup",
+      "region": "us-central1",
+      "platform": "gcfv1"
+    }
+  ],
+  "newAdminFunctionAlreadyExists": false,
+  "cloudChangesApplied": false
+}

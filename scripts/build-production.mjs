@@ -1,65 +1,19 @@
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-
-const root = resolve(new URL('..', import.meta.url).pathname);
-const sourceDir = root;
-const outputDir = join(root, 'dist', 'production');
-const ignoredNames = new Set([
-  '.git',
-  '.github',
-  '.gitignore',
-  '.firebase',
-  '.firebaserc',
-  '.DS_Store',
-  'dist',
-  'functions',
-  'firebase-debug.log',
-  'firebase.json',
-  'firebase.production.json',
-  'firestore.indexes.json',
-  'firestore.rules',
-  'firestore.production.rules',
-  'storage.rules'
-]);
-
-await rm(outputDir, { recursive: true, force: true });
-await mkdir(outputDir, { recursive: true });
-for (const entry of await readdir(sourceDir, { withFileTypes: true })) {
-  if (
-    ignoredNames.has(entry.name)
-    || entry.name === 'firebase.production.json'
-    || entry.name === 'scripts'
-    || entry.name.endsWith('.md')
-  ) continue;
-  await cp(join(sourceDir, entry.name), join(outputDir, entry.name), { recursive: true });
+// Package exactly the reviewed website snapshot. Never copy the repository root,
+// backend, local settings, drafts, tests or release notes into Hosting.
+import {readFile,mkdir,rm,copyFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve,dirname,join,sep} from 'node:path';
+const root=resolve(new URL('..',import.meta.url).pathname);
+const manifest=JSON.parse(await readFile(join(root,'releases/20261211-plan-week3-cloud/release-manifest.json'),'utf8'));
+if(manifest.releaseID!=='20261211-plan-week3-cloud'||manifest.hostingProject!=='myappproject-f71fd')throw Error('Unexpected release manifest.');
+const checked=[];
+for(const file of manifest.files){
+ const source=resolve(root,file.path);
+ if(!source.startsWith(root+sep)||file.path.split('/').some(x=>['functions','admin-wot-functions','scripts','node_modules','.git'].includes(x)))throw Error('Unsafe Hosting file: '+file.path);
+ const bytes=await readFile(source);
+ if(createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw Error('Reviewed file changed; update the release manifest before packaging: '+file.path);
+ checked.push({source,path:file.path});
 }
-
-await rm(join(outputDir, 'firebase/firebase-config.staging.js'), { force: true });
-await rm(join(outputDir, 'firebase/liftally-staging-backend.js'), { force: true });
-await rm(join(outputDir, 'firebase/staging-smoke-test.js'), { force: true });
-await rm(join(outputDir, 'firebase-staging-test.html'), { force: true });
-for (const entry of await readdir(join(outputDir, 'firebase'), { withFileTypes: true })) {
-  if (entry.name.endsWith('.md')) {
-    await rm(join(outputDir, 'firebase', entry.name), { recursive: true, force: true });
-  }
-}
-
-const htmlFiles = (await import('node:fs')).readdirSync(outputDir)
-  .filter((file) => file.endsWith('.html'));
-
-for (const file of htmlFiles) {
-  const path = join(outputDir, file);
-  const source = await readFile(path, 'utf8');
-  const productionHtml = source
-    .replaceAll('firebase/firebase-config.staging.js', 'firebase/firebase-config.production.js')
-    .replaceAll('firebase/liftally-staging-backend.js', 'firebase/liftally-production-backend.js');
-  await writeFile(path, productionHtml);
-}
-
-const productionConfig = await readFile(join(outputDir, 'firebase/firebase-config.production.js'), 'utf8');
-const configBlock = productionConfig.match(/const firebaseConfig = \{([\s\S]*?)\n  \};/);
-if (!configBlock || configBlock[1].includes('__PRODUCTION_')) {
-  throw new Error('Production Web App config is incomplete. Run firebase apps:sdkconfig WEB first.');
-}
-
-console.log(`Built production site at ${outputDir}`);
+const output=join(root,'dist/production');await rm(output,{recursive:true,force:true});await mkdir(output,{recursive:true});
+for(const file of checked){const destination=resolve(output,file.path);if(!destination.startsWith(output+sep))throw Error('Unsafe output path.');await mkdir(dirname(destination),{recursive:true});await copyFile(file.source,destination);}
+console.log(`Prepared ${checked.length} pinned website files. No deployment performed.`);

@@ -1,0 +1,62 @@
+{
+  "releaseID": "20261211-plan-week2-admin",
+  "project": "myappproject-f71fd",
+  "codebase": "admin-wot",
+  "functionID": "adminWOT",
+  "runtime": "nodejs22",
+  "deployment": "NOT DEPLOYED",
+  "files": [
+    {
+      "path": "admin-wot-functions/index.cjs",
+      "sha256": "639166c45eb02b4afe974c576df887999949fef1d5212cc80d5db5fab293b238"
+    },
+    {
+      "path": "admin-wot-functions/adapters.cjs",
+      "sha256": "c0722f026e18a19e9a1528b2a47c8da6ef7413cecd323e1e8e192ae013ebc576"
+    },
+    {
+      "path": "admin-wot-functions/service.cjs",
+      "sha256": "1240ea462fbcfcbb5afd4994fbf1b5ae8b15f394288b4e03c97945f431d89930"
+    },
+    {
+      "path": "admin-wot-functions/domain.cjs",
+      "sha256": "b1651518744924b08126bf6a5877f09985426404ca61993f64a7495f402211fa"
+    },
+    {
+      "path": "admin-wot-functions/sources.cjs",
+      "sha256": "aa5ae28393886ba71cf2e98f8e62f3d90c7a710cb165a8331b858c507580b5fd"
+    },
+    {
+      "path": "admin-wot-functions/upstream.cjs",
+      "sha256": "16c6a7374f0ed89f7b83c92f32ef68c2a9cfe37b019336ffb46af47ad040737a"
+    },
+    {
+      "path": "admin-wot-functions/package.json",
+      "sha256": "33db5ac953e0119e97d67090affc259d4860b8a45818ec9e4dbfffdf342bccad"
+    },
+    {
+      "path": "admin-wot-functions/package-lock.json",
+      "sha256": "9d7fb0449a803534b571b175ac452b0e1594301d2630322c6200a130e5bba411"
+    },
+    {
+      "path": "admin-wot-functions/.env.example",
+      "sha256": "6d95e8e092e72380d37bbab0fe2a4eaa41bc40bd5c8007cec8ada0161972fe88"
+    },
+    {
+      "path": "admin-wot-functions/.gitignore",
+      "sha256": "3bb3491af5daec4103923ec8369d711b35ba471a886c8c69136fda8a5fbad96c"
+    },
+    {
+      "path": "admin-wot-functions/.firebaseignore",
+      "sha256": "719c5844deaa9190e1e4148ed061a9823d3ada1d08b10368645494cdaf8cd2dc"
+    },
+    {
+      "path": "admin-wot-functions/README.txt",
+      "sha256": "fcfc1fd0b76e5b1fcf0463c9f7ea7abae1cd2dbdcf0433e0eb99fc28cae4c086"
+    },
+    {
+      "path": "admin-wot-functions/DEPLOYMENT.txt",
+      "sha256": "818ed99774030db8996e74a3a33e5c52de8685cdb231268b0872f0cd6ad859eb"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+tests/
+README.txt
+firebase.example.json
+.git/**
+*.log
+
+.env*
+
+DEPLOYMENT.txt

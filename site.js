@@ -1,6 +1,56 @@
 (function () {
   if (document.querySelector('.app-faq-group')) document.body.classList.add('faq-page');
 
+  const SITE_VERSION = '021226';
+
+  const footerSocialLinks = [
+    {
+      label: 'X',
+      href: 'https://x.com/eleanor42032721?s=21',
+      description: 'Building Liftally in public on X',
+      icon: '<path d="M5 4h4l10 16h-4L5 4Z"/><path d="M19 4 5 20"/>'
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@LiftallyAITrainer',
+      description: 'Liftally on YouTube',
+      icon: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z"/>'
+    },
+    {
+      label: 'Threads',
+      href: 'https://www.threads.com/@liftally.app?igshid=NTc4MTIwNjQ2YQ==',
+      description: 'Liftally on Threads',
+      icon: '<path d="M19.5 7.5C18.6 4.2 16.1 2.5 12 2.5 6.5 2.5 3.5 5.9 3.5 12s3 9.5 8.5 9.5c4.4 0 7.5-2.5 7.5-6 0-3.2-2.8-5.3-6.6-5.3-3.2 0-5 1.5-5 3.7 0 1.8 1.4 3.1 3.4 3.1 2.7 0 4.2-2.2 4.2-5.8 0-3.4-1.3-5.2-3.8-5.2-1.7 0-2.8.8-3.5 2.1"/>'
+    }
+  ];
+
+  document.querySelectorAll('.site-footer .footer-inner').forEach((footer) => {
+    if (footer.querySelector('.footer-social')) return;
+    const social = document.createElement('nav');
+    social.className = 'footer-social';
+    social.setAttribute('aria-label', 'Liftally social media');
+    footerSocialLinks.forEach(({ href, description, icon }) => {
+      const link = document.createElement('a');
+      link.className = 'footer-social__link';
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = description;
+      link.setAttribute('aria-label', `${description} (opens in a new tab)`);
+      link.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icon}</svg>`;
+      social.appendChild(link);
+    });
+    footer.appendChild(social);
+  });
+
+  document.querySelectorAll('.site-footer .footer-inner').forEach((footer) => {
+    if (footer.querySelector('.footer-version')) return;
+    const version = document.createElement('p');
+    version.className = 'footer-version';
+    version.textContent = `v${SITE_VERSION}`;
+    footer.appendChild(version);
+  });
+
   document.querySelectorAll('[data-site-auth]').forEach((auth) => {
     const signIn = auth.querySelector('[data-site-sign-in]');
     const signOut = auth.querySelector('[data-site-sign-out]');
@@ -10,7 +60,7 @@
       if (signIn) signIn.hidden = signedIn;
       if (signOut) signOut.hidden = !signedIn;
     };
-    signIn?.addEventListener('click', () => { window.location.href = '/account'; });
+    signIn?.addEventListener('click', () => { window.location.href = '/?sign-in=1&returnTo=account'; });
     signOut?.addEventListener('click', async () => {
       if (!window.liftallyBackend?.signOut) return;
       signOut.disabled = true;

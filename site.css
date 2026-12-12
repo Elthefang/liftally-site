@@ -122,11 +122,12 @@ body.site-shell.tool-page .section-head p {
 
 .site-shell .brand-name {
   color: var(--site-accent);
-  font-family: var(--site-font-display);
+  font-family: 'Barlow Condensed', sans-serif;
   font-size: 28px;
-  font-weight: 400;
+  font-weight: 700;
+  font-style: normal;
   line-height: 1;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -328,6 +329,7 @@ body.site-shell.tool-page .section-head p {
 
 .site-shell .nav-toggle {
   position: static;
+  transform: none;
   display: none;
   width: 42px;
   height: 42px;
@@ -370,6 +372,22 @@ body.site-shell.tool-page .section-head p {
 }
 
 /* Keep auth controls truly hidden while Firebase resolves the session. */
+.site-shell .site-auth .btn,
+.site-shell .site-nav > .site-download {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.site-shell .site-nav > .site-download {
+  width: 108px;
+  padding-inline: 12px;
+}
+
 .site-shell .site-auth .btn[hidden] {
   display: none !important;
 }
@@ -406,25 +424,31 @@ body.site-shell.tool-page .section-head p {
 }
 
 .site-shell .footer-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
   gap: 18px;
-  flex-wrap: wrap;
 }
 
 .site-shell .footer-brand {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-width: 0;
   display: grid;
   gap: 6px;
 }
 
 .site-shell .footer-title {
   color: var(--site-text);
-  font: 400 26px var(--site-font-display);
-  letter-spacing: 2px;
+  font: 700 26px 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .site-shell .footer-links {
+  grid-column: 2;
+  grid-row: 2;
+  justify-content: flex-end;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -439,6 +463,49 @@ body.site-shell.tool-page .section-head p {
 
 .site-shell .footer-links a:hover {
   color: var(--site-accent);
+}
+
+.site-shell .footer-social {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.site-shell .footer-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--site-muted);
+  text-decoration: none;
+}
+
+.site-shell .footer-social__link svg {
+  flex: 0 0 22px;
+}
+
+.site-shell .footer-social__link:hover {
+  color: var(--site-accent);
+}
+
+.site-shell .footer-social__link:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
+.site-shell .footer-version {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
+  color: var(--site-muted);
+  font: 400 14px/1.5 var(--site-font-body);
 }
 
 .site-shell .disclaimer {
@@ -554,8 +621,25 @@ body.site-shell.tool-page .section-head p {
   }
 
   .site-shell .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-shell .footer-social {
+    grid-column: 1;
+  }
+
+  .site-shell .footer-brand {
+    grid-row: 2;
+  }
+
+  .site-shell .footer-links {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: flex-start;
+  }
+
+  .site-shell .footer-version {
+    grid-row: 4;
   }
 }
 

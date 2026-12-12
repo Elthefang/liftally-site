@@ -1,0 +1,58 @@
+發布帳號最小權限配置結果
+日期：2026-12-12（台北）
+狀態：已按核准清單套用，GitHub Actions 20／20 項只讀檢查通過；尚未部署。
+
+已完成
+- 六個自訂角色、九個綁定，均逐項讀回並比對核准的 permission-plan.json。
+- 發布帳號只在專案層級取得 websiteReleaseCreator；新建置帳號只取得建置
+  日誌寫入權限。其餘權限綁定在指定的兩個網站身分、新來源桶、新映像庫及
+  ADMIN_WOT_UIDS metadata 上，不套用到其他 App 資源。
+- 專用建置帳號、私有來源桶、專用 Docker 映像庫已建立；沒有新建置金鑰，
+  來源桶與映像庫仍為空，未上傳程式或映像。
+- 原有專案 IAM 綁定保留。發布帳號與新建置帳號均未授予 Owner 或 Editor。
+  原有專案管理者／既有高權限角色仍可能繼承新資源的管理權，這次未更動。
+
+實際 GitHub Actions 查詢
+https://github.com/Elthefang/liftally-site/actions/runs/48959996962
+帳號：liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com
+結果：20／20 項通過（必要權限與禁止權限均包含在內）。
+- 指定 Hosting 網站可讀取，具備核准的網站更新與新函式建立權限。
+- 可以使用網站專用 runtime 與新 build 身分。
+- 五個既有 App／後端執行身分的 actAs 均被拒絕。
+- 專案層級的既有函式更新／刪除、Cloud Run 更新／刪除／IAM 修改、
+  專案 IAM 修改、資料庫直接讀寫、Firebase 使用者修改均無授權。
+- 發布帳號只能讀取管理者 Secret metadata，不能讀取內容、新增版本或修改 IAM。
+- 來源桶權限僅限核准範圍，不能刪除物件／桶或修改桶 IAM。
+- 發布帳號只能讀取指定映像庫 metadata，不能上傳或刪除映像庫、修改其 IAM。
+- 新 API 尚不存在；所需既有服務 API 均已啟用，檢查沒有啟用或修改它們。
+完整非私密報告已附在 Actions artifact，並存於 github-actions-result.json。
+
+已保留
+- 原有 19 個函式的版本／執行設定，與權限配置前一致。
+- 線上 Hosting 版本仍與封存基準一致；既有 WOT 路由及 AASA 保留。
+- 189 個網站檔案與管理者來源雜湊檢查通過，未改 App 或計算／資料規則。
+
+準備好的發布方式（未執行）
+- Hosting 仍為手動發布，只取核准清單。
+- 新 API 改以明確指定 adminWOT 的 Cloud SDK 首次建立流程，指定已核准的
+  專用 runtime、build 帳號、新來源桶及新映像庫，不借用預設 App 身分。
+- 首次建立先保留私有入口；同名函式若已存在就停止，不更新或刪除。
+- 發布前仍檢查固定專案、函式、來源雜湊、WOT／AASA 及私有入口。
+- 兩個發布工作流程都是 workflow_dispatch，這次只執行只讀查詢。
+- 本紀錄取代前版 DEPLOYMENT.txt 的 Firebase CLI 後端發布指令；
+  新發布帳號不可使用那個舊指令來要求 Appspot 的使用權限。
+
+目前可確認的範圍與限制
+這次通過的是 Hosting 權限及「私有首次建立新 API」的權限核對，
+不是實際建置、服務上線或 App 功能驗收通過。
+新函式目前不存在，所以後續更新權限及公開 transport 必須在首次另行核准
+部署後，才只對新 adminWOT／新 Cloud Run 服務設定；這次沒有開放。
+建立新函式權限本身是專案層級，不能宣稱 IAM 只能建立名叫 adminWOT 的函式；
+固定發布流程與封存檢查限制此次目標，既有函式的更新／刪除權限則未授予。
+ActAs 新 runtime 是發布必要能力，會間接運用該 runtime 原有權限；不是資料庫
+集合級隔離。所有實際部署及使用者操作驗收仍等待另外確認。
+
+紀錄說明
+permission-plan.json 保留使用者核准前的精確原稿以利雜湊比對；
+最新套用狀態以本文件、applied-configuration.json 及 result-summary.json 為準。
+前一份自動審核拒絕已由使用者明確核准精確範圍後解除；並未繞過審核。

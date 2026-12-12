@@ -1,0 +1,16 @@
+{
+  "customRolesMatchApprovedPlan": true,
+  "verifiedBindings": 9,
+  "originalProjectBindingsPreserved": true,
+  "publisherProjectRoles": [
+    "projects/myappproject-f71fd/roles/websiteReleaseCreator"
+  ],
+  "buildProjectRoles": [
+    "roles/logging.logWriter"
+  ],
+  "noOwnerOrEditorForNewAccounts": true,
+  "sourceBucketEmpty": true,
+  "artifactRepositoryEmpty": true,
+  "programDeploymentPerformed": false,
+  "verifiedAt": "2026-12-12T09:52:58.879Z"
+}

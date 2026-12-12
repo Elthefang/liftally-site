@@ -1,0 +1,64 @@
+GitHub Actions 帳號／發布範圍核對
+日期：2026-12-12（台北）
+網站／後端版本：20261211-plan-week3-cloud
+狀態：GitHub 私鑰與帳號認證通過；發布權限尚未設定；未部署。
+
+實際帳號檢查（Secret 設定後更新）
+production 環境已可讀取 FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD。
+Google 認證通過，實際帳號是：
+liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com
+憑證的專案與預期一致。私鑰本身未輸出、未上傳此公開程式庫。
+
+目前發布檢查尚未通過的原因，是新帳號未授予發布角色。
+Hosting、Functions／來源／建置、執行身分 actAs、管理者設定 metadata 的查詢
+均未取得所要求權限；Hosting 讀取回覆 403。此為先略過角色後的預期狀態，
+不是金鑰格式或 Google 登入失敗。
+本次只查詢，沒有修改 IAM、讀取管理者 Secret 內容或執行部署。
+初次檢查未取得 Secret 的歷史紀錄保留；最新結果看 actions-account-check-after-secret.json。
+檢查網址：https://github.com/Elthefang/liftally-site/actions/runs/48822241090/attempts/2
+
+準備發布的兩個單位
+1. 網站 Hosting
+   - 指定 myappproject-f71fd 網站，只有已核對的 189 個公開檔案。
+   - 包含英文 Plan Week、建議／匯入 chips、搜尋／拖曳、草稿與分享功能、
+     App 預覽／匯入提示，以及先前核准的網站導覽變更。
+   - 保留 /wot/** -> /wot/index.html 與原 App 通用連結設定。
+   - 只新增 /api/admin-wot/** 指向新管理者 API；須先確認新 API 已部署可用。
+2. 獨立網站管理者後端
+   - 僅 functions:admin-wot:adminWOT，設定只指向 admin-wot-functions。
+   - 沿用已配置的專用執行身分、雲端管理者名單與私有資料清除。
+   - 不發布既有 functions/，不改現有 AI／WOT 分享服務。
+
+明確排除
+- App 程式、其他後端服務、Firestore／Storage 規則、公開課表生命週期。
+- Explorer 計算與資料規則、50 人門檻、資料重建。
+- 私密名單內容、憑證、本機草稿、測試檔案與其他任務的工作目錄變更。
+
+本次核對結果
+- 線上 Hosting 版本仍與封存基準一致。
+- 既有後端仍為 19 個服務；adminWOT 尚未上線。
+- 網站及管理者來源逐檔核對封存雜湊，WOT 路由與 AASA 保留。
+- 兩個正式發布流程仍需手動啟動；增加發布前範圍檢查，異動未核准檔案、
+  加入其他後端／規則目標或改動保留路由時會停止。
+- 新增的只讀帳號檢查會在指定 release 分支的稽核檔案變更時執行，沒有部署命令。
+- 沒有執行部署、部署 dry-run、應用程式互動驗收或更改 IAM。
+
+接下來需要的發布權限（尚未授予）
+- 網站 Hosting：讀取指定網站／專案資訊與發布該網站。
+- 獨立管理者 API：讀取與建立／更新指定後端、上傳來源及必要建置操作。
+- 專用執行身分：使用已配置的網站管理者 runtime。
+- 雲端管理者名單：部署時讀取其 metadata 與檢查既有綁定，不需要讀取名單內容。
+
+已按使用者選擇，由使用者將專用發布帳號的 JSON 私鑰直接存入 GitHub。
+模型未接收私鑰。尚未配置上述發布角色；不會直接授予 Owner／Editor，
+也不會為舊版 CLI 的預先查詢直接擴大既有 App 執行身分的使用授權。
+下一步需確認採用的最小發布權限與後端發布方式，再套用並重跑只讀查詢。
+
+重要區分
+發布指令與封存檢查限制「這次會發布什麼」；帳號的 IAM 權限可能比單次指令更廣。
+不能將流程的 --only 篩選，宣稱為帳號只有單一函式的 IAM 權限。
+目前已確認 GitHub 身分，但它尚未取得發布權限，不能宣稱已可部署。
+Firebase CLI 13.35.1 另會先查預設 App Engine 身分的 actAs；即使使用專用執行
+身分也須納入發布方式評估，不可為通過查詢而直接擴大既有 App 身分授權。
+
+發布權限與使用者操作驗收完成後，再另行核准部署；目前不會上線。

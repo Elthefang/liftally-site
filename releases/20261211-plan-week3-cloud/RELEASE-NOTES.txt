@@ -1,0 +1,24 @@
+Plan Week 與網站管理者 API — 尚未部署
+版本：20261211-plan-week3-cloud
+
+沿用上一份網站發布範圍：英文 Plan Week、chips 群組／搜尋／拖曳、本機草稿、
+分享卡與 App 預覽／匯入副本提示。網站仍為 189 個封存檔案，這一版沒有新增
+前端視覺變更；189 個網站檔案與上一版完全相同。
+
+本次更新
+- 管理者程式改綁定雲端 ADMIN_WOT_UIDS 私密設定，名單不放入 dotenv／GitHub。
+- 管理者專用執行權限、名單、私有集合 TTL 與 NT$500/月警示已完成雲端設定。
+- 兩個手動發布流程、後端清單與文件更新至此版本；沒有執行部署。
+- 設定結果見 CLOUD-SETUP.txt，具體流程見 admin-wot-functions/DEPLOYMENT.txt。
+
+保留
+App、19 個既有後端服務、原 Firestore 規則、WOT 分享路由／格式、公開課表、
+原有權限與欄位索引。無計算／資料規則變更，不重建資料。
+
+驗證範圍
+已讀回雲端設定，核對原有服務設定、權限、規則與預算保留情況。
+未執行測試套件、瀏覽器互動／觸控驗收、實際寄信或 App 實機驗收。
+正式管理者 API 仍未上線；本機預覽繼續使用原私有檔案儲存。
+
+本機預覽：http://localhost:8784/plan-week
+發布草稿：https://github.com/Elthefang/liftally-site/pull/2

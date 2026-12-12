@@ -1,0 +1,96 @@
+Website administrator API — cloud settings configured, CODE NOT DEPLOYED
+Release: 20261211-plan-week3-cloud
+
+Current cloud setup (2026-12-11 Asia/Taipei)
+- Dedicated runtime: liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com
+- Custom role: projects/myappproject-f71fd/roles/websiteAdminWOTRuntime
+  Exactly five permissions: datastore.databases.get, datastore.entities.get,
+  datastore.entities.create, datastore.entities.update, firebaseauth.users.get.
+  No document-delete, Auth-update, IAM-admin or deployment permission was granted.
+  Existing IAM bindings remain unchanged. Firestore access is database-wide;
+  this is not collection-level IAM isolation. The API limits its own data paths.
+- Administrator: the previously approved, enabled/verified account, resolved to UID.
+  ADMIN_WOT_UIDS is an enabled Cloud Secret Manager secret. Only the new runtime
+  received a new secretAccessor grant on that secret. UID values are never committed.
+  No Firebase custom claims, App roles or other user accounts were modified.
+- New code binds that secret to adminWOT only; CI does not copy the UID into dotenv
+  or require a duplicate GitHub ADMIN_WOT_UIDS secret. Local preview keeps its own
+  private settings file, outside Hosting/GitHub.
+- Existing Firestore rules already deny browser access to _adminWOTPrivate.
+  The active ruleset was read and left unchanged; no rules deployment was needed.
+- _adminWOTPrivate.expiresAt TTL is ACTIVE. No records existed when enabled.
+  No other collection's expiry/index policy was changed. Existing field indexes
+  were preserved. Private source/draft/request state expires after 30 days;
+  UTC daily usage ledgers expire after 7 days. The adapter sets these timestamps
+  after the API is deployed. API logical expiry precedes asynchronous physical
+  deletion. Local preview files are not governed by cloud TTL.
+- Production-project budget now TWD 500/month (previously TWD 25), actual thresholds
+  50/80/100%, forecast threshold 100%. The approved email channel is enabled and
+  attached; existing default IAM recipients are retained. Staging budget unchanged.
+  No spend cap, Pub/Sub shutdown automation or service cutoff was added.
+  This budget covers the entire shared Firebase project including project-billed App/common AI usage;
+  it is not admin-only cost attribution. AI costs billed to another project or
+  account are not included; no AI key was read to infer its billing project.
+  Email delivery was not manually tested.
+- Billing Budget API enabled for configuration. No program code deployed.
+- Signed-in Google Cloud operator can act as the new runtime for a later manual
+  release. GitHub's existing encrypted deploy credential was not read or replaced;
+  its principal/permissions must still be checked if Actions is used to publish.
+
+Publication units and existing services
+1. Hosting: reviewed website assets plus /api/admin-wot/** route. Existing /wot/**
+   rewrite, AASA, share schema and App Store destination stay intact.
+2. Functions: firebase.admin-wot.json targets only codebase admin-wot, exporting
+   adminWOT in us-central1, Node.js 22. It never points at existing functions/.
+3. Existing geminiProxy/createWOTSharedPlan remain unchanged and are called using
+   the signed-in user's token. This is a separate codebase in the same project;
+   shared resource usage/billing remains. No App changes or existing deployments.
+
+Controls
+- Every action verifies Firebase token revocation, permanent account and UID list.
+  Public HTTP invoker allows browser transport, not API authorization.
+- ADMIN_WOT_ENABLED=false locks this isolated API on its next release.
+- AI: 30 attempts/admin/day, 100 total/day. Source reads: 100/admin/day, 500 total/day.
+  One active generation/admin; minInstances 0, maxInstances 2, concurrency 10.
+- WOT import uses existing snapshots. Facebook imports public caption text only;
+  unavailable metadata offers pasted-text fallback. No video/audio understanding.
+- Saved, reviewed draft and explicit confirmation precede public WOT creation.
+  Original text/checks/private notes are not published. Ambiguous create timeouts
+  require human reconciliation; no blind duplicate retry.
+- No source text, tokens, UID values or complete payloads belong in logs.
+
+After explicit deployment approval (not authorized in this task)
+A. Re-read live Hosting/config and confirm no concurrent release changed the baseline.
+B. Complete user-owned real sign-in, AI, web sharing and installed-App acceptance.
+C. Use the isolated release worktree, locked dependencies and reviewed manifests.
+   Future backend command targets --only functions:admin-wot with
+   firebase.admin-wot.json. Do not use the dirty main working-tree firebase.json.
+   The server will bind the preconfigured ADMIN_WOT_UIDS secret; no new AI key.
+D. Review backend names/credentials before publishing. If using GitHub Actions,
+   confirm its existing deploy principal can deploy Functions and act as the new
+   runtime; do not grant broad roles or create long-lived keys merely to bypass this.
+E. After the user accepts the new deployed API, publish Hosting only using
+   firebase.production.json. Both workflows remain manual-dispatch only.
+F. Check canonical App/web preview/import. Source compatibility is confirmed;
+   current App Store binary import still needs the user's physical-device check.
+
+Rollback
+- Keep the captured live Hosting baseline for route/assets restoration.
+- Lock only adminWOT with ADMIN_WOT_ENABLED=false and release only that codebase.
+- Remove only the new role/member/secret-access binding or disable its runtime if
+  retiring this feature; preserve pre-existing IAM bindings and services.
+- Do not disable the Secret Manager/Budget API or delete public shares as rollback.
+  Private TTL and budget controls are separate cloud settings, not Hosting files.
+
+Sharing language
+Canonical https://liftally.app/wot/weekly-plan/<id>, no extra query/hash.
+Preview and import an independent copy in the App; later edits do not sync.
+After installing, reopen that same link. If it stays in the browser, use the App's
+Insert from Link. Do not promise automatic deferred import after installation.
+
+References
+https://firebase.google.com/docs/functions/config-env#secret_parameters
+https://firebase.google.com/docs/auth/admin/verify-id-tokens
+https://cloud.google.com/firestore/native/docs/security/iam
+https://cloud.google.com/firestore/native/docs/ttl
+https://cloud.google.com/billing/docs/reference/budget/rest/v1/billingAccounts.budgets

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#e5ebea" />
+  <title>Shared Weekly Plan · Liftally</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202321;
+      background: #e5ebea;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: min(100%, 440px);
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(27, 39, 36, 0.08);
+    }
+    .mark {
+      display: inline-grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 17px;
+      background: #ff4f43;
+      color: white;
+      font-size: 25px;
+      font-weight: 700;
+    }
+    h1 { margin: 20px 0 10px; font-size: 25px; line-height: 1.2; }
+    p { margin: 0; color: #727976; font-size: 16px; line-height: 1.5; }
+    a {
+      display: inline-block;
+      margin-top: 26px;
+      padding: 14px 22px;
+      border-radius: 15px;
+      background: #ff4f43;
+      color: white;
+      font-size: 16px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .hint { margin-top: 16px; font-size: 13px; }
+    .actions { display: grid; gap: 10px; margin-top: 24px; }
+    .actions a { margin-top: 0; overflow-wrap: anywhere; }
+    .actions .secondary { background: #f0f3f2; color: #202321; }
+    .actions .download { background: transparent; color: #727976; padding: 8px; font-size: 14px; }
+    a:focus-visible { outline: 3px solid #202321; outline-offset: 3px; }
+    #plan { margin-top: 22px; text-align: left; }
+    .day { margin-top: 12px; padding: 14px; border-radius: 15px; background: #f0f3f2; }
+    .day h2 { margin: 0 0 10px; font-size: 17px; }
+    .exercise { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
+    .exercise > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .target { color: #727976; max-width: 55%; flex-shrink: 0; white-space: normal; overflow-wrap: anywhere; text-align: right; }
+    h1, .day h2 { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">L</div>
+    <h1 id="title">Shared Weekly Plan</h1>
+    <p id="message">Open this link on an iPhone with Liftally installed to view and import the shared plan.</p>
+    <section id="plan" aria-live="polite" hidden></section>
+    <div class="actions">
+      <a id="openInApp" hidden>Open in Liftally</a>
+      <a id="saveInBrowser" class="secondary" hidden>Use on website</a>
+      <a class="download" href="https://apps.apple.com/app/apple-store/id6751095631?pt=128058775&amp;ct=wot_shared_plan&amp;mt=8">Get Liftally on the App Store</a>
+    </div>
+    <div id="appHelp" hidden>
+      <p class="hint">If the link stays in your browser, paste it into Insert from Link in Liftally. After installing the app, open this same link again.</p>
+      <p class="hint">Importing saves a copy. Later edits do not automatically update it.</p>
+    </div>
+  </main>
+  <script src="/firebase/firebase-config.production.js"></script>
+  <script>
+    const segments = window.location.pathname.split('/').filter(Boolean);
+    const hasShareID = segments.length === 3
+      && segments[0] === 'wot'
+      && segments[1] === 'weekly-plan'
+      && /^[A-Za-z0-9_-]{32}$/.test(segments[2]);
+    if (!hasShareID) {
+      document.getElementById('title').textContent = 'Plan link unavailable';
+      document.getElementById('message').textContent = 'This Weekly Plan link is incomplete or invalid. Ask the sender to share it again.';
+    } else {
+      loadSharedPlan(segments[2]);
+    }
+
+    async function loadSharedPlan(shareID) {
+      const message = document.getElementById('message');
+      try {
+        const config = window.LIFTALLY_FIREBASE_ENV?.firebaseConfig;
+        if (!config?.projectId || !config?.apiKey) throw new Error('Plan preview is unavailable right now.');
+        const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/wotSharedPlans/${shareID}?key=${encodeURIComponent(config.apiKey)}`;
+        const response = await fetch(endpoint, { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('This shared plan could not be found. Ask the sender to share it again.');
+        const sharedDocument = await response.json();
+        const fields = sharedDocument.fields || {};
+        if (fields.schemaVersion?.integerValue !== '1' || !Array.isArray(fields.days?.arrayValue?.values)) {
+          throw new Error('This shared plan uses an unsupported format.');
+        }
+        const days = fields.days.arrayValue.values;
+        const title = fields.title?.stringValue || 'Shared Weekly Plan';
+        renderPlan(title, days);
+        const saveInBrowser = document.getElementById('saveInBrowser');
+        saveInBrowser.href = `/plan-week?import=${encodeURIComponent(shareID)}`;
+        saveInBrowser.hidden = false;
+        const openInApp = document.getElementById('openInApp');
+        openInApp.href = `https://liftally.app/wot/weekly-plan/${shareID}`;
+        openInApp.hidden = false;
+        document.getElementById('appHelp').hidden = false;
+        message.textContent = 'Preview this plan, then import a copy in Liftally or use it on the web.';
+      } catch (error) {
+        document.getElementById('title').textContent = 'Plan link unavailable';
+        message.textContent = error instanceof Error ? error.message : 'This shared plan could not be opened.';
+      }
+    }
+
+    function renderPlan(title, rawDays) {
+      document.getElementById('title').textContent = title;
+      const container = document.getElementById('plan');
+      container.replaceChildren();
+      for (const rawDay of rawDays) {
+        const day = rawDay.mapValue?.fields || {};
+        const card = document.createElement('article');
+        card.className = 'day';
+        const heading = document.createElement('h2');
+        heading.textContent = day.displayName?.stringValue || 'Training Day';
+        card.append(heading);
+        const exercises = day.exercises?.arrayValue?.values || [];
+        for (const entry of exercises) {
+          const exercise = entry.mapValue?.fields || {};
+          const row = document.createElement('div');
+          row.className = 'exercise';
+          const name = document.createElement('span');
+          name.textContent = exercise.displayName?.stringValue || 'Exercise';
+          row.append(name);
+          const sets = exercise.targetSets?.integerValue;
+          const fixedReps = exercise.targetReps?.integerValue;
+          const minimum = exercise.targetRepsMin?.integerValue;
+          const maximum = exercise.targetRepsMax?.integerValue;
+          const perSet = exercise.targetRepsBySet?.arrayValue?.values;
+          const descending = exercise.targetRangeDescending?.booleanValue === true;
+          const reps = Array.isArray(perSet) && perSet.length
+            ? perSet.map(value => value.integerValue).join('/')
+            : minimum !== undefined && maximum !== undefined
+              ? minimum === maximum ? minimum : descending ? `${maximum}–${minimum}` : `${minimum}–${maximum}`
+              : fixedReps;
+          const targetParts = [];
+          if (sets !== undefined && reps !== undefined) targetParts.push(`${sets} × ${reps}`);
+          else {
+            if (sets !== undefined) targetParts.push(`${sets} sets`);
+            if (reps !== undefined) targetParts.push(`${reps} reps`);
+          }
+          if (targetParts.length) {
+            const target = document.createElement('span');
+            target.className = 'target';
+            target.textContent = targetParts.join(' · ');
+            row.append(target);
+          }
+          card.append(row);
+        }
+        container.append(card);
+      }
+      container.hidden = false;
+    }
+  </script>
+</body>
+</html>

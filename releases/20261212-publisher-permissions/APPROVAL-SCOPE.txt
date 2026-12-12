@@ -1,0 +1,68 @@
+待確認的最小發布權限與新增資源
+日期：2026-12-12（台北）
+狀態：尚未套用；未部署。
+
+需要你核准的具體範圍
+專案：myappproject-f71fd
+發布帳號：liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com
+
+一、建立六個自訂角色並按以下資源綁定
+1. websiteReleaseCreator：綁定上述專案的發布帳號。
+   13 項權限：Firebase／Hosting／專案資訊讀取、Hosting 更新、服務狀態讀取與使用、
+   建立新函式、讀取／列出函式及區域、查詢函式部署操作、查詢建置狀態。
+   不包含更新或刪除既有函式、修改 IAM、讀寫資料庫、修改 Firebase 使用者。
+2. websiteReleaseActAs：只綁到網站管理者 runtime 與本次新建置帳號。
+   僅 iam.serviceAccounts.get、iam.serviceAccounts.actAs。
+   不綁專案層級，不開放 Appspot、預設 Compute 或既有 App／後端執行身分。
+3. websiteReleaseSourceUpload：只綁到本次新來源桶的發布帳號。
+   僅 storage.buckets.get、storage.objects.create/get/list；沒有物件刪除權限。
+4. websiteReleaseSourceRead：只綁到同一新來源桶的新建置帳號。
+   僅 storage.objects.get/list。
+5. websiteReleaseArtifactRead：只綁到本次新映像庫的發布帳號。
+   僅 artifactregistry.repositories.get。
+6. websiteReleaseSecretMetadata：只綁到 ADMIN_WOT_UIDS 的發布帳號。
+   僅 secretmanager.secrets.get、secretmanager.versions.get。
+   不授予名單內容讀取、Secret IAM 修改或其他 AI 金鑰存取。
+
+所有精確 permission 名稱及九個綁定，均列在旁邊的 permission-plan.json。
+上述發布帳號不授予 Owner 或 Editor。
+
+二、新增三個隔離資源（只建立空資源，這次不上傳或執行程式）
+- 建置帳號：liftally-admin-wot-build@myappproject-f71fd.iam.gserviceaccount.com
+  不產生金鑰。只給專案的 roles/logging.logWriter，以及下方新映像庫的
+  roles/artifactregistry.writer、新來源桶的讀取權限。
+- 私有來源桶：liftally-admin-wot-source-249334657422（US-CENTRAL1）
+  統一桶層級存取，強制禁止公開存取；不修改既有桶。
+- Docker 映像庫：us-central1／liftally-admin-wot
+  只有新建置帳號可寫入此庫；不授予既有 App 映像庫的寫入權限。
+
+三、為了不授予 App 預設身分使用權，需同步調整尚未執行的發布流程
+- Hosting 保持只發布已核准的 189 個網站檔案，保留 WOT 路由與 AASA。
+- 新 API 改用明確指定 adminWOT 的 gcloud 首次建立流程，固定專用 runtime、
+  專用 build 帳號、新來源桶與新映像庫，不用 Firebase CLI 的預設 Appspot 檢查。
+- 首次建立先保留私有入口。若發現同名函式已存在，停止，不更新或刪除。
+- 新 API 目前尚不存在，無法先設定其資源層級權限。首次另行核准部署後，
+  才只對新 adminWOT／新 Cloud Run 服務設定後續更新及網站可呼叫入口。
+  這些首次上線後的動作不會在本次配置權限任務中執行。
+
+權限限制的實際意義
+建立新函式的權限本身是專案層級，不能假稱 IAM 只允許建立 adminWOT。
+本方案以固定發布流程與封存檢查限制目標，並不授予更新／刪除既有函式的權限。
+部署者使用新 runtime 的 actAs 是發布必要能力，也會間接運用該 runtime 原有
+權限；不代表資料庫集合層級隔離。既有 App 身分與服務設定仍保持不變。
+
+核准後會做
+1. 僅套用此清單中的角色、九個綁定與三個空資源，保留原有 IAM 綁定。
+2. 調整並核對尚未執行的發布工作流程。
+3. 重跑 GitHub Actions 的只讀檢查，確認新帳號必要權限與禁止權限。
+4. 回報實際結果與首次上線後仍須完成的項目；不部署網站或後端程式。
+
+自動審核拒絕紀錄
+原先的套用指令被自動批准審核拒絕，原因是專案級角色與新增雲端資源的具體
+範圍尚未明確核准。指令未執行；本文件是供你核准的精確範圍，不是執行結果。
+
+官方依據
+https://docs.cloud.google.com/functions/docs/building#provide_a_service_account_for_building_functions
+https://docs.cloud.google.com/functions/docs/reference/iam/roles
+https://docs.cloud.google.com/sdk/gcloud/reference/functions/deploy
+https://docs.cloud.google.com/iam/docs/conditions-resource-attributes

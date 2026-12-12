@@ -1,0 +1,58 @@
+{
+  "project": "myappproject-f71fd",
+  "configuredAt": "2026-12-11T15:44:39.620Z",
+  "runtimeServiceAccount": "liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com",
+  "runtimeRole": "projects/myappproject-f71fd/roles/websiteAdminWOTRuntime",
+  "runtimePermissions": [
+    "datastore.databases.get",
+    "datastore.entities.create",
+    "datastore.entities.get",
+    "datastore.entities.update",
+    "firebaseauth.users.get"
+  ],
+  "adminSecret": "ADMIN_WOT_UIDS",
+  "administratorUID": "WITHHELD",
+  "administratorEmail": "Verified approved account; withheld from public metadata",
+  "secretEnabled": true,
+  "privateTTL": {
+    "collection": "_adminWOTPrivate",
+    "field": "expiresAt",
+    "state": "ACTIVE",
+    "draftDays": 30,
+    "usageLedgerDays": 7,
+    "recordsBeforeEnabling": 0
+  },
+  "budget": {
+    "currency": "TWD",
+    "monthly": 500,
+    "previousMonthly": 25,
+    "actualThresholds": [
+      50,
+      80,
+      100
+    ],
+    "forecastThreshold": 100,
+    "recipient": "Approved administrator email (withheld)",
+    "emailChannelEnabled": true,
+    "alertsOnly": true,
+    "otherBudgetsUnchanged": true,
+    "projectWide": true
+  },
+  "preservation": {
+    "functionsBefore": 19,
+    "functionsAfter": 19,
+    "selectedRuntimeFieldsUnchanged": true,
+    "adminWOTDeployed": false,
+    "hostingDeploymentPerformed": false,
+    "existingIAMBindingsPreserved": true,
+    "firestoreRulesUnchanged": true,
+    "indexesUnchanged": true,
+    "appUserRolesChanged": false
+  },
+  "currentCloudOperatorCanActAsRuntime": true,
+  "githubDeploymentCredentialPrincipalVerified": false,
+  "deployment": "NOT DEPLOYED",
+  "manualAcceptance": "User-owned; not performed",
+  "currentCloudOperatorCanDeploy": true,
+  "currentCloudOperatorSecretMetadataPermissionsConfirmed": true
+}

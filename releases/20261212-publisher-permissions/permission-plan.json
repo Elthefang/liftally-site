@@ -1,0 +1,82 @@
+{
+  "status": "DRAFT_AWAITING_EXPLICIT_APPROVAL_NOT_APPLIED",
+  "project": "myappproject-f71fd",
+  "projectNumber": "249334657422",
+  "releaseID": "20261211-plan-week3-cloud",
+  "publisher": "liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com",
+  "runtime": "liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com",
+  "buildAccount": "liftally-admin-wot-build@myappproject-f71fd.iam.gserviceaccount.com",
+  "sourceBucket": "liftally-admin-wot-source-249334657422",
+  "artifactRepository": "projects/myappproject-f71fd/locations/us-central1/repositories/liftally-admin-wot",
+  "secret": "ADMIN_WOT_UIDS",
+  "secretVersion": "1",
+  "functionID": "adminWOT",
+  "region": "us-central1",
+  "publicationPhase": "first-create-private",
+  "newResources": [
+    {"type": "serviceAccount", "id": "liftally-admin-wot-build", "createKeys": false},
+    {"type": "storageBucket", "name": "liftally-admin-wot-source-249334657422", "location": "US-CENTRAL1", "uniformBucketLevelAccess": true, "publicAccessPrevention": "enforced", "uploadCodeNow": false},
+    {"type": "artifactRepository", "id": "liftally-admin-wot", "location": "us-central1", "format": "DOCKER", "uploadImagesNow": false}
+  ],
+  "customRoles": {
+    "websiteReleaseCreator": [
+      "firebase.projects.get",
+      "firebasehosting.sites.get",
+      "firebasehosting.sites.update",
+      "resourcemanager.projects.get",
+      "serviceusage.services.get",
+      "serviceusage.services.use",
+      "cloudfunctions.functions.create",
+      "cloudfunctions.functions.get",
+      "cloudfunctions.functions.list",
+      "cloudfunctions.locations.list",
+      "cloudfunctions.operations.get",
+      "cloudbuild.builds.get",
+      "cloudbuild.builds.list"
+    ],
+    "websiteReleaseActAs": ["iam.serviceAccounts.get", "iam.serviceAccounts.actAs"],
+    "websiteReleaseSourceUpload": ["storage.buckets.get", "storage.objects.create", "storage.objects.get", "storage.objects.list"],
+    "websiteReleaseSourceRead": ["storage.objects.get", "storage.objects.list"],
+    "websiteReleaseArtifactRead": ["artifactregistry.repositories.get"],
+    "websiteReleaseSecretMetadata": ["secretmanager.secrets.get", "secretmanager.versions.get"]
+  },
+  "bindings": [
+    {"resource": "projects/myappproject-f71fd", "role": "websiteReleaseCreator", "member": "publisher"},
+    {"resource": "projects/myappproject-f71fd", "role": "roles/logging.logWriter", "member": "buildAccount"},
+    {"resource": "serviceAccounts/liftally-admin-wot-runtime@myappproject-f71fd.iam.gserviceaccount.com", "role": "websiteReleaseActAs", "member": "publisher"},
+    {"resource": "serviceAccounts/liftally-admin-wot-build@myappproject-f71fd.iam.gserviceaccount.com", "role": "websiteReleaseActAs", "member": "publisher"},
+    {"resource": "projects/myappproject-f71fd/secrets/ADMIN_WOT_UIDS", "role": "websiteReleaseSecretMetadata", "member": "publisher"},
+    {"resource": "buckets/liftally-admin-wot-source-249334657422", "role": "websiteReleaseSourceUpload", "member": "publisher"},
+    {"resource": "buckets/liftally-admin-wot-source-249334657422", "role": "websiteReleaseSourceRead", "member": "buildAccount"},
+    {"resource": "projects/myappproject-f71fd/locations/us-central1/repositories/liftally-admin-wot", "role": "websiteReleaseArtifactRead", "member": "publisher"},
+    {"resource": "projects/myappproject-f71fd/locations/us-central1/repositories/liftally-admin-wot", "role": "roles/artifactregistry.writer", "member": "buildAccount"}
+  ],
+  "forbiddenGrants": [
+    "roles/owner",
+    "roles/editor",
+    "project-wide iam.serviceAccounts.actAs",
+    "use of existing App/default execution identities",
+    "cloudfunctions.functions.update at project level",
+    "cloudfunctions.functions.delete",
+    "cloudfunctions.functions.setIamPolicy at project level",
+    "run.services.setIamPolicy at project level",
+    "resourcemanager.projects.setIamPolicy",
+    "datastore.entities.get directly on publisher",
+    "datastore.entities.update directly on publisher",
+    "firebaseauth.users.update",
+    "secretmanager.versions.access on publisher"
+  ],
+  "futureWorkflow": {
+    "hosting": "Firebase CLI --only hosting with reviewed website config/manifest",
+    "backend": "gcloud functions deploy adminWOT --gen2 with the explicit dedicated runtime/build identities, private first creation and fixed source/repository",
+    "alreadyExistingFunction": "STOP; do not update it using project-wide permissions",
+    "automaticDeployment": false
+  },
+  "afterFirstSeparatelyApprovedDeployment": [
+    "Grant future update permissions on the new adminWOT function resource only.",
+    "Configure public transport on the new Cloud Run service only while retaining application-level administrator authentication.",
+    "Recheck actual build/API invocation before approving Hosting publication."
+  ],
+  "programDeploymentNow": false,
+  "uploadNow": false
+}

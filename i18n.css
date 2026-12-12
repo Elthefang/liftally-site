@@ -1,0 +1,116 @@
+.site-shell .site-language { display:inline-flex; align-items:center; gap:2px; flex:0 0 auto; margin-right:auto; }
+.site-shell .nav-links:has(+ .site-language) { margin-right:0; }
+.site-shell .site-language a { display:inline-flex; min-height:44px; padding:0 8px; align-items:center; justify-content:center; color:var(--site-muted,#59665f); border-radius:7px; font:600 13px/1.3 -apple-system,BlinkMacSystemFont,'PingFang TC',sans-serif; text-decoration:none; white-space:nowrap; }
+.site-shell .site-language a[aria-current] { color:var(--site-accent,#fb4d3d); background:rgba(251,77,61,.08); }
+.site-shell .site-language a:focus-visible { outline:2px solid var(--focus-ring,#a9362b); outline-offset:2px; }
+/* Chinese content uses the pinned webfont; the shared wordmark remains in site.css. */
+html[lang='zh-Hant'] {
+  --font-display:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-cond:'Barlow Condensed','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --site-font-display:var(--font-display);
+  --site-font-cond:var(--font-cond);
+  --site-font-body:var(--font-body);
+  --font-numeric:'Barlow Condensed','Noto Sans TC',sans-serif;
+}
+html[lang='zh-Hant'] body { font-family:var(--font-body); font-weight:400; }
+html[lang='zh-Hant'] .section-title, html[lang='zh-Hant'] h1, html[lang='zh-Hant'] h2, html[lang='zh-Hant'] h3, html[lang='zh-Hant'] h4, html[lang='zh-Hant'] h5 { letter-spacing:.015em; line-height:1.3; word-break:normal; font-weight:700; }
+html[lang='zh-Hant'] h1 { font-weight:800; }
+html[lang='zh-Hant'] .section-title { font-size:clamp(1.65rem,3.5vw,2.8rem); }
+html[lang='zh-Hant'] .btn, html[lang='zh-Hant'] .field-label, html[lang='zh-Hant'] .nav-link, html[lang='zh-Hant'] .result-label { letter-spacing:.02em; }
+html[lang='zh-Hant'] .hero h1 { font-size:clamp(2.3rem,5vw,4.3rem); line-height:1.3; }
+html[lang='zh-Hant'] .tagline, html[lang='zh-Hant'] .section-lede { font-weight:500; line-height:1.65; }
+html[lang='zh-Hant'] .btn, html[lang='zh-Hant'] .field-label { font-weight:600; }
+html[lang='zh-Hant'] p { line-height:1.65; }
+html[lang='zh-Hant'] .result-value,
+html[lang='zh-Hant'] .entered-lift-weight,
+html[lang='zh-Hant'] .entered-card-result strong,
+html[lang='zh-Hant'] .analysis-summary-grid strong,
+html[lang='zh-Hant'] .total-progression-number,
+html[lang='zh-Hant'] .single-lift-value { font-family:var(--font-numeric); font-weight:700; }
+html[lang='zh-Hant'] .site-language a { font-family:var(--font-body); }
+html[lang='zh-Hant'] body.site-shell.faq-page .policy-hero h1 { font-weight:800; }
+html[lang='zh-Hant'] body.site-shell.faq-page .faq-accordion__answer p { font-family:var(--font-body); line-height:1.65; }
+/* Native buttons otherwise fall back to Arial in charts and scenario selectors. */
+html[lang='zh-Hant'] body.site-shell button,
+html[lang='zh-Hant'] body.site-shell input,
+html[lang='zh-Hant'] body.site-shell select,
+html[lang='zh-Hant'] body.site-shell textarea { font-family:var(--font-body); }
+html[lang='zh-Hant'] .cross-chart-bar__value,
+html[lang='zh-Hant'] .cross-chart-bar__label { font-family:var(--font-numeric); }
+html[lang='zh-Hant'] body.site-shell.tool-page #benchmarkPanel > .analysis-data-details > summary { color:var(--text-secondary-on-dark); }
+/* Chinese section headings need a smaller mobile scale than the Latin display face. */
+@media(max-width:720px) {
+  html[lang='zh-Hant'] body.site-shell.tool-page #resultsScreen .section-title,
+  html[lang='zh-Hant'] body.site-shell.tool-page #plannerScreen .section-title {
+    font-size:clamp(1.75rem,7.2vw,2.25rem) !important;
+    line-height:1.35 !important;
+    letter-spacing:.015em !important;
+  }
+  html[lang='zh-Hant'] .benchmark-title-row { flex-wrap:wrap; }
+  html[lang='zh-Hant'] body.site-shell.tool-page #resultsScreen #benchmarkSection .section-title {
+    flex:1 1 100%;
+    min-width:0;
+    font-size:clamp(1.25rem,6.2vw,1.6rem) !important;
+    text-transform:none;
+    overflow-wrap:anywhere;
+  }
+  html[lang='zh-Hant'] #benchmarkPanel { grid-template-columns:minmax(0,1fr); }
+  html[lang='zh-Hant'] #benchmarkPanel > *,
+  html[lang='zh-Hant'] #benchmarkPanel .benchmark-card { min-width:0; }
+  html[lang='zh-Hant'] #benchmarkPanel .benchmark-meta-chip { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  html[lang='zh-Hant'] #benchmarkPanel .sbd-profile-card__body { grid-template-columns:minmax(0,1fr); }
+  html[lang='zh-Hant'] #benchmarkPanel .sbd-profile-chart-wrap { min-width:0; max-width:100%; }
+  html[lang='zh-Hant'] #standardRows td[data-label='Standard']::before { content:'比較來源'; }
+  html[lang='zh-Hant'] #standardRows td[data-label='Weight class']::before { content:'量級'; }
+  html[lang='zh-Hant'] #standardRows td[data-label='Total percentile']::before { content:'總和百分位'; }
+  html[lang='zh-Hant'] #standardRows td[data-label='DOTS percentile']::before { content:'DOTS 百分位'; }
+  html[lang='zh-Hant'] .features h2,
+  html[lang='zh-Hant'] .screenshots h2,
+  html[lang='zh-Hant'] .website-faq h2,
+  html[lang='zh-Hant'] .cta h2,
+  html[lang='zh-Hant'] .feedback h2 {
+    font-size:clamp(1.75rem,8vw,2.25rem);
+    line-height:1.35;
+    letter-spacing:.015em;
+    text-wrap:balance;
+  }
+  html[lang='zh-Hant'] .website-faq-grid h3 { text-wrap:balance; }
+  html[lang='zh-Hant'] .scenario-impact-head { grid-template-columns:minmax(0,1fr); align-items:start; }
+  html[lang='zh-Hant'] .scenario-impact-head h3 { min-width:0; line-height:1.35; }
+  html[lang='zh-Hant'] .scenario-impact-sort { display:flex; width:100%; min-width:0; }
+  html[lang='zh-Hant'] .scenario-impact-sort select { flex:1; min-width:0; max-width:100%; min-height:44px; }
+  html[lang='zh-Hant'] .scenario-share-button { width:100%; max-width:100%; min-height:44px; }
+  html[lang='zh-Hant'] #plannerScreen .cta-panel { grid-template-columns:minmax(0,1fr); }
+  html[lang='zh-Hant'] #plannerScreen .cta-panel > * { min-width:0; }
+  html[lang='zh-Hant'] #plannerScreen .cta-panel h2 { font-size:clamp(1.75rem,7.2vw,2.25rem); line-height:1.35; text-wrap:balance; }
+  html[lang='zh-Hant'] #plannerScreen .cta-panel-download { min-width:0; min-height:44px; max-width:100%; }
+}
+@media(max-width:560px) {
+  html[lang='zh-Hant'] .scenario-impact-card__lifts { grid-template-columns:minmax(0,1fr); }
+  html[lang='zh-Hant'] .scenario-impact-card__lift { grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; align-items:baseline; }
+  html[lang='zh-Hant'] .scenario-impact-card__lift > small:first-child { grid-column:1; grid-row:1; }
+  html[lang='zh-Hant'] .scenario-impact-card__lift > strong { grid-column:1 / -1; grid-row:2; }
+  html[lang='zh-Hant'] .scenario-impact-card__lift > small:last-child:not(:first-child) { grid-column:2; grid-row:1; white-space:nowrap; }
+}
+html[lang='zh-Hant'] .entered-position-label { line-height:1.6; }
+html[lang='zh-Hant'] .help-menu__link strong { line-height:1.5; letter-spacing:.02em; }
+@media(max-width:1120px) { .site-shell .site-language { margin:0; } }
+@media(max-width:720px) { .site-shell .site-nav { gap:6px; } .site-shell .site-language a { padding-inline:5px; font-size:12px; } .site-shell .site-auth { flex-basis:auto; width:auto; min-width:0; } .site-shell .site-auth:has(button:not([hidden])) { flex-basis:58px; min-width:58px; } html[lang='zh-Hant'] .step-title { font-size:.875rem; } }
+/* Localized answers reflow with viewport width and font loading. */
+html[lang='zh-Hant'] .faq-accordion__answer[aria-hidden='false'] { max-height:none !important; }
+@media(max-width:380px) {
+  .site-shell .brand-name { font-size:16px; letter-spacing:.5px; }
+  .site-shell .brand .logo { width:24px; height:24px; }
+  .site-shell .brand { gap:5px; }
+  .site-shell .header-inner { gap:5px; }
+  .site-shell .site-nav { gap:4px; }
+  .site-shell .site-language a { padding-inline:4px; }
+  .site-shell .site-auth:has(button:not([hidden])) { flex-basis:50px; min-width:50px; }
+}
+@media(max-width:1120px) {
+  .site-shell .site-nav { width:auto; }
+}
+@media(max-width:380px) {
+  body.site-shell.tool-page .brand-name { font-size:16px; letter-spacing:.5px; }
+}

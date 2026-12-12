@@ -1,0 +1,44 @@
+name: Verify release account without deployment
+
+on:
+  push:
+    branches: [release/plan-week-20261211]
+    paths:
+      - .github/workflows/verify-release-permissions.yml
+      - scripts/verify-release-permissions.cjs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liftally-read-only-release-account-check
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Check out release account check
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked authentication library without lifecycle scripts
+        working-directory: admin-wot-functions
+        run: npm ci --ignore-scripts --no-audit --no-fund --engine-strict
+      - name: Check actual deployment identity and IAM permissions (read only)
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYAPPPROJECT_F71FD }}
+        run: node scripts/verify-release-permissions.cjs
+      - name: Save non-secret permission audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publisher-permission-audit
+          path: ${{ runner.temp }}/liftally-publisher-audit.json
+          if-no-files-found: warn
+          retention-days: 7

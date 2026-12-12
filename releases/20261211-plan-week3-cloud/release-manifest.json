@@ -1,0 +1,1007 @@
+{
+  "releaseID": "20261211-plan-week3-cloud",
+  "preparedAt": "2026-12-11T15:46:43.417392+00:00",
+  "hostingProject": "myappproject-f71fd",
+  "baselineVersion": "projects/myappproject-f71fd/sites/myappproject-f71fd/versions/4bd128cc71d441bf",
+  "baselineRelease": "projects/myappproject-f71fd/sites/myappproject-f71fd/channels/live/releases/1796638230234000",
+  "deployment": "NOT DEPLOYED",
+  "manualAcceptance": "User-owned; not asserted complete",
+  "files": [
+    {
+      "path": ".well-known/apple-app-site-association",
+      "sha256": "eaee039fcbc0df490c9726151a414051370ffd9a63f91edfc61f62a47cb28f60",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "Videos/RM card.mp4",
+      "sha256": "54d2d1d65dfb1b5189c4c6c6a09021cd91bd4d6e290789fe0555fed9df602db6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "Videos/compare.mp4",
+      "sha256": "ae84e938d625cfb84006f6cbf9d52e89f6c312ef9714fd5b952caed99cf53fd4",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "Videos/session card applyied.mp4",
+      "sha256": "d4583141601045e095de4ce0a6675e2a78a8df1f6926242d7854b01561666755",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "Videos/swap exercise.mp4",
+      "sha256": "cbe3a1de05bca059db1c1ae968b066d655abf2298ed25c482178b661d509a491",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "Videos/tap session card.mp4",
+      "sha256": "b0e42815362f4446d309fe06de8309a623f9c5e6b55f7f9c467d917e4126babc",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "account.html",
+      "sha256": "49980bc89b26af7e0b5ffa23ec484d92f6d6d896c4d98244967a41ace0e72ebe",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "admin-wot-embed.js",
+      "sha256": "eb4e36f4b2e7a7806f94dd189165268273af2dabdd70fc11648ab596e37aacff",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "admin-wot.css",
+      "sha256": "0df459ce1f8d98137e3e151fd45ad1b5538f439c188468775def05b3002a27f9",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "admin-wot.html",
+      "sha256": "91917e491a3f5021c74ffae206bc4b40b1a8016d1b58ae05ee4193e802896172",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "admin-wot.js",
+      "sha256": "1194c6076edd023e5ff54aca89937ddcc9748eb9fd1b0412e6dfeda58c549ff9",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "app-faq.html",
+      "sha256": "135eb062811558feb3eb884d2b2b62773785cd7e56edd2ddd9745ac08cde4409",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "auth-navigation.js",
+      "sha256": "ae28d9cd767eb5aa04074c5ccf8ee3d549dfd8a166dd5bd1d3b020e868da047b",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "benchmark-provider.js",
+      "sha256": "a8dbd69e06e53c2116c01f9736e16141825a30826ce7c9dc1b33b93b2dd91bdb",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/benchmark_bench_only_v1.json",
+      "sha256": "afea01c0a31917a063079509a9ba22647f729c01d4f61973166e4e6c366657bb",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/benchmark_coverage_v1.json",
+      "sha256": "89a98fd7fa631c97ec22d1e0033f49cc4a04667e89441e6d16b09682698c3860",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/benchmark_deadlift_only_v1.json",
+      "sha256": "87a219f3b4eb88e570a6f1db2f71e01549740e19db8f68d6aaaab816e30d78b4",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/benchmark_lift_percentiles_v1.json",
+      "sha256": "0b2f5af56c37c232553006b2176a6d4569d1c1e585553be9fcc67b80814c2e40",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/benchmark_percentiles_v2.json",
+      "sha256": "00626e6f0c0bd5b2549bf6f330fa84fbf538093b311addac2c80175603ab1797",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "data/wot-planner-suggestions.json",
+      "sha256": "e4751d95c45ce98a678b1e68abd80fb6e9cf7f0520abcdd4c922c483f55cbf6f",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "favicon.ico",
+      "sha256": "4bda21466cfc13ca4f22956cdf0829ad2ec964242285f5d6b51b51d0c6ca8291",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "firebase/firebase-client.js",
+      "sha256": "a4f1938474cf2175629050ab21b86c97f08f7caddd16194ce0c2956fee2ef681",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "firebase/firebase-config.production.js",
+      "sha256": "ee3b70864e4af4a89635af92bfe0441a77e35fe15c93a57593579125e3b1e7e7",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "firebase/liftally-production-backend.js",
+      "sha256": "13ee4d5d399a37b0b76412fdf1856a87aa76011fb5098885dedf2874feb9ddaa",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/font.css",
+      "sha256": "c56b89a6f7b2fc8263d713743f38015748a85fefc5050aeeccac0762f08536bd",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-000.woff2",
+      "sha256": "6c02ade36f32d2cd4d1ca5c571d9060c946e8ea52be9645fcbd5ee3bfc07603a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-001.woff2",
+      "sha256": "d457693e96ab1dcfc36686344764b972c6652d9acfee44b2387be23fc596cf7a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-002.woff2",
+      "sha256": "9094e9e133cb9478ca5ca7dcbc23e45f16e7975d185cc1918c14564dbc4c3930",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-003.woff2",
+      "sha256": "ecede38f43c38ee2b436ff9a6571b0c32a24c55560fa28f06b61b2e04bbb1165",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-004.woff2",
+      "sha256": "eebfd4ca29167c424d7c7d5bf7aa8a826549fba2d681ba2935f40c2347a808f3",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-005.woff2",
+      "sha256": "f0528779b2b46349960446692940dc1db4c19e2e8993f61209509346afebf642",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-006.woff2",
+      "sha256": "49cabbad3eb1f64e4d9c8bde5b88ed93f3bb9bd4ceee2f8864a66a57a917b73c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-007.woff2",
+      "sha256": "c8ce7e021739e994f93f966a0b494afd55f16c73c870bfb4cd04aa97456deed5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-008.woff2",
+      "sha256": "3b6dc765d038d51dc2af8c8f893de4360c97d6ddd8b133bbf4073fa4734cc32c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-009.woff2",
+      "sha256": "b6468632a982f10a396097737e223f16a164158a26dae8d8515803d1c5a0a2f9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-010.woff2",
+      "sha256": "088cd1f52afad19783795550b3e1f7638d0de532052114a8a9e07855b68b6636",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-011.woff2",
+      "sha256": "314f0610f39d77be6a575d3555a8ea8752a8e43e44c6289e8bc7816bd6db38a2",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-012.woff2",
+      "sha256": "426ae2261dded173e816962b2fa52f8d2ab7a4027abfeb51f72ae1b07ba83a1a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-013.woff2",
+      "sha256": "0c9d3f4aaae85670ef963ff19ddd0869f5df98b97f20ded0b2a2df4360e9c97a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-014.woff2",
+      "sha256": "234f5abd49775a931a8510085895c965a52c42574913999971e20c8107a058ac",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-015.woff2",
+      "sha256": "c486db9be5cca4a8174766a32c777d908ddc9c680e99138199039444d2c4fffc",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-016.woff2",
+      "sha256": "d1f65a3e26e0cf75bf1540ecad280eff5c71f9e7a186add374a353225eab18e5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-017.woff2",
+      "sha256": "326baed1ec97c92ee1eaf6021d2a68f5b986b804d5d72c2137f7c108bcecba0d",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-018.woff2",
+      "sha256": "0cdb041a2cec515317a2712fed379e754ac64d255a666d0ee20bf1939d716cfb",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-019.woff2",
+      "sha256": "5cff39b472ccbb34eb7c97ab695f34b60425763ccd4e966c3584d5985e374f8c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-020.woff2",
+      "sha256": "88be081caedef7e870b5cb78ceecde6f852ee425631cee910ba12595f64419ea",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-021.woff2",
+      "sha256": "9f28103cc9df09b63e982d84697a28022d6febaf0edf79666c34bb9c4029330e",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-022.woff2",
+      "sha256": "6c6b0117a1020f2a6670f5da96c6c43d29926db6ad190fc893bd9a11a27e7d46",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-023.woff2",
+      "sha256": "2b1cbdfa0990978d83c9ffe1d61534b2d68cf3b8e2d9581e6e3915a22e42136d",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-024.woff2",
+      "sha256": "0238395c06a1445bd6de04ca46805330769019211854918ff2511f24909d7c65",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-025.woff2",
+      "sha256": "1cd9285d4c99e780206f27e2f79db148d060df22808184a058e1229a69e42c25",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-026.woff2",
+      "sha256": "790e83a902f6b90cf54bfb0830aa3c23f6f5b4841e1ee0c6a4cf981529f32901",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-027.woff2",
+      "sha256": "5ac667848284ce3450b7373a930f9833d00b8551134af3bebe571a3c038bd56b",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-028.woff2",
+      "sha256": "ed069b810c60b76031f8dfb42451ca4f464181c301c4a8b3e9a3c9b287cf46c7",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-029.woff2",
+      "sha256": "b1f653b66b76b580fb1b6b47e47a7a821002b4fe32b2e59ff8b3d5f0048a01b6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-030.woff2",
+      "sha256": "9a94e55f634e8ffee37fa17c3850ec2267ebda2305b7218f753d163d3e1f499b",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-031.woff2",
+      "sha256": "2f07826edf58aa3c5b3252fd0b492a5db718bc2277595e877f74a3922e522727",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-032.woff2",
+      "sha256": "b05c43b9fbc824d1cf0f65792178c5adef0fed538599db18871bae49091cb6ca",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-033.woff2",
+      "sha256": "3b751524c75e785fe22a849afb69e9ea0c8285efddf90aaf728507ad29758f4e",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-034.woff2",
+      "sha256": "5517719fef79c98311b0891ddc4843cda2de11155fa62c53fdf96be1c492b871",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-035.woff2",
+      "sha256": "0ed01e2146232fa54c4b60b827d45044fede55c7866a7803ec0ee706849f6a16",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-036.woff2",
+      "sha256": "a280f30b51ac3596982009fe2ecfb3e56491a6b51406ff6f036f908ed7e152dd",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-037.woff2",
+      "sha256": "42a440a7c25ccd18db399db1712d97a6a4ba7bbc4243056e3230fea9711a2f48",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-038.woff2",
+      "sha256": "66d434f0ae9097969fbe53aed5d2b00c09688b744144af26d6393de7cbb8aba0",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-039.woff2",
+      "sha256": "a28f661f37a88c395ddf477a0a0f70ad91164bdfbb0226b0bb2dfd9c93e9ee8a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-040.woff2",
+      "sha256": "c0d46806506b8ec52d5c110bd99a8aee3356d6c523dd51a9dbb85728c489acd1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-041.woff2",
+      "sha256": "a894d743d810bd696de0152315d8f0fc072c0eb8d4ec1148417546c29421075c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-042.woff2",
+      "sha256": "ff4d786d68227cc68998e93ffe2b13acfa4357737106f77cff157c0514f49fa7",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-043.woff2",
+      "sha256": "b488365d2c1f4185c93a9acdcf49ac23b70a8e26e98e16f8b1cfe43c81add70e",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-044.woff2",
+      "sha256": "6b975089993f845c713721afde6d64598443dbb4d4933ef45d4b538fd1e72b93",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-045.woff2",
+      "sha256": "f8d8a533c5680c350e2d460f002fc9426942b550f16fc2a8873079e6a46962b8",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-046.woff2",
+      "sha256": "58f630fa8bf9aea0e525364976eaaecfbc9479b593dd5e19d298173bb664fdc9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-047.woff2",
+      "sha256": "4ddf5cf6479c0768c2a73e4e3cf1c1f1d306127d947f65352290d4486a8e1fa1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-048.woff2",
+      "sha256": "2ddb05cd176cc897c761da4d5c85f318a392bd48f5c939f41f3c0ea69bd364e3",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-049.woff2",
+      "sha256": "9387fea46c7324d4848cf259f78efde050d672007a7699744436f589d883e1e6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-050.woff2",
+      "sha256": "004fb3bf3d2b2a1ac1451d6d3000899ec3714e7ac83669f850c13fa3dbf2fe51",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-051.woff2",
+      "sha256": "f91edeb30fc645ce0bc55c2f16df909d4e63082778a5e4b7de81b0f44e6fa4f9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-052.woff2",
+      "sha256": "f0a253a9bdb4843e3f15371d4b00031f87fa89949a2485aded714bfcab2976cc",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-053.woff2",
+      "sha256": "296dbb017d008e68db19b0f4c78129115e5c8ecabb0b2c0f7ca5a673893b565c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-054.woff2",
+      "sha256": "ff31f68ea61f3e28bf9fe0799159a98ab1e490125adb8ed1be43df4b672ffcf6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-055.woff2",
+      "sha256": "66e6ad9edbcf1949083573c70c505ca3ceb5ad6a16ffb70c701388db207c8970",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-056.woff2",
+      "sha256": "f6f2ded38ea2b042c8370555fe03a3038b3fa522d21cd9ee3aa5d0f6a08915f5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-057.woff2",
+      "sha256": "990c9a6dac4bf31746b5309579f4c9499aabd8557c97e9d2a519185933d2f5be",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-058.woff2",
+      "sha256": "4ba7c9e1e0f92416f8cbdf4f32ece2d85ea5739075ba02db111ad789be8eb1bf",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-059.woff2",
+      "sha256": "816dbef3671ea13a22635f4b9719f07ba6221ee2fa9c0ebab34f31d64caf0394",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-060.woff2",
+      "sha256": "09328e751aa3c6061d732650474a714471887eca6e24c3b07319263725c47872",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-061.woff2",
+      "sha256": "2e6df54804b12401ca46e3c70d3f2427daa8b8bfca192897af7503361af6e2da",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-062.woff2",
+      "sha256": "e90f057942f083207de756e3b8ab5bb266bdfa2f6852cb17190e5c4538d0a3f1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-063.woff2",
+      "sha256": "9682a7b585e3f5981fe2782fa131d2b97f1170f6f35b3904129fc03d5c6d35ce",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-064.woff2",
+      "sha256": "1a86ca2076d65ff35bc1bd876b12a25fd2b694e67bd3d6e9941f1d683b39073a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-065.woff2",
+      "sha256": "1a150ec2312381138818b912d56646aacf3928bf9ead9b2f7e7dbb9f14a46d21",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-066.woff2",
+      "sha256": "50205076f92c6c6b9f036baa6122940d94a90e3b955636212e2347d6eeee7704",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-067.woff2",
+      "sha256": "9eb7dc0620859909e6590521f6e0dae5745735ee0f43eb5d999c35a87c00eb1c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-068.woff2",
+      "sha256": "d8c6ae8d760fb0dc9e3ae738ec39d7f59c4fd8a20bdc7df24fbfd19d2139b272",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-069.woff2",
+      "sha256": "b4d3f257df642b398a54e4b6d7dc258ef4b7845d5217cf921addc8c2e497e336",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-070.woff2",
+      "sha256": "b660b94ffdee1a2391c2624c6f986e600cc0a2f9246bc1d9703772f82dec7f03",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-071.woff2",
+      "sha256": "a91699833e572f444396fd01c22911d96217a9985836a01012afdbcaa76919e0",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-072.woff2",
+      "sha256": "22a61580361ee1d7fe2b16009ee7be2209e3396073c98312d65d66a542d146a8",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-073.woff2",
+      "sha256": "0d20e6fd4e4e6b971683454457021ecb7fa9c50d556a20ef03bac14d9e5a3dd4",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-074.woff2",
+      "sha256": "3602d527734568a2ad44e5e3c9ac42fe8390e44e0ccc21213d2da2befb89038c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-075.woff2",
+      "sha256": "5dea5d7c90e9a878ee23a896523e7222a5b315e10e79c9c145c353b66dd48c1c",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-076.woff2",
+      "sha256": "3b813fe4b8c5d434e3e58209d146220e5fb2997dffd55f4b2939ff27a2bbade3",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-077.woff2",
+      "sha256": "b917262e9496b3bc21467bd640035308023de4bc86ec87539633be98537c2743",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-078.woff2",
+      "sha256": "b9845afe4397f2da8de8542a857e601a34a674ed08809071691e96c44cc1f56d",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-079.woff2",
+      "sha256": "2dda6ce387eef98b8582558f9cbb3e08a5d928e61d9643a761b2f705b36993c9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-080.woff2",
+      "sha256": "56611d848f44a92476ccb8781af3d43fbb2900dc87209299f245d04ec8dd24d9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-081.woff2",
+      "sha256": "ea0552a02bc1f5e3a28222fc865ea76c4b303f2e1d1dcec7cb6ad405ac28a192",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-082.woff2",
+      "sha256": "a094bf63505a81bdc7ec8aa96ad14a74ae2b3c7f8ef4754d4ff0f5358acfea57",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-083.woff2",
+      "sha256": "9a34f46cd87f8c3aa6c7164eecd40c18180642c3b9e1dc7083c24455d5174a9a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-084.woff2",
+      "sha256": "978066722e0ac2678fa92b638e31c1fa5e241cd6fe4a93bbad74a2bb8a617edf",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-085.woff2",
+      "sha256": "15a3289663ef298196ff7d89999cb089166c81861378f106f23f5b3ab0da263a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-086.woff2",
+      "sha256": "52389083c0cb10b5dc929e84930e3aebcae3da09aa59d721ce39bfc09f98e4c2",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-087.woff2",
+      "sha256": "1e8cef5ded9ee0e4dbd99329a02b1648334e576e619277e576dbc13616a8b99a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-088.woff2",
+      "sha256": "a8bc8a4dfae3e4786a72ec6bd54d053ffb9e2609008479668302a71a5cb5c069",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-089.woff2",
+      "sha256": "01d7f4274d5b7028052fa63794a3797825604adbd5b51999fdc6b921998991d1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-090.woff2",
+      "sha256": "9b7e654129ab88f7ee94e02818fb5eb5f8989132cf11c6416d5b9dbf296df09f",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-091.woff2",
+      "sha256": "abae95e3826f978b0978a2ab95ad5950083d622b0062015cd35a59bad9b57afa",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-092.woff2",
+      "sha256": "2f4eae1564547c8c6e7d98c99cdf9030a8818919044fbb12cb310fff6b87e962",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-093.woff2",
+      "sha256": "0e85e4c6e63427b665853ddc5fb776701e2468f871714ebe06e59b2d2782ffce",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-094.woff2",
+      "sha256": "c6e3ff02c4731e75690733704fd98cf221fb6b30a7771609da43540f2cbf4951",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-095.woff2",
+      "sha256": "ac5ae500abac5300c2f4ca3b3d3099b95f08ae621ad4b3cfd9070ec05d14ce99",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-096.woff2",
+      "sha256": "0a7164a350c89cbb4c6d93603635f716ea45b0c7e44bc36de61929fe8a9d1e5d",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-097.woff2",
+      "sha256": "6e5488052f51942126a739cb06b5857137bf228af36ce2efeb5fe54ca89f7ee1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-098.woff2",
+      "sha256": "1c4a603f3e81bc14bd358c0cb0450a660e8ce219acc6a6aa3212bc717cfb47e4",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-099.woff2",
+      "sha256": "bc646cb3adcf00c25fe385d7d5379406c7b914b56f7008d81a3f93b9aef159d7",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-100.woff2",
+      "sha256": "c3a3f199038b1f5e3291b5dc8a735c42b92443f0746d94ae9350d4ff01459e1a",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-101.woff2",
+      "sha256": "44597d9384000cefb7f5422b2b57e702c68ff7a0a7e88af5a92d883a78e75b5b",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-102.woff2",
+      "sha256": "60fb3c9aa8191f17e22e412909677d94e451016ed848db090b5bbaf4f93ed64b",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-103.woff2",
+      "sha256": "a37c636cdd34e8722012a074342a6e4b4d3f0ee6ebc0653353b77466877a22aa",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-104.woff2",
+      "sha256": "ac7ee765809e6557601d66a92c02b4cdab707b6067822a4b14769fa37601431b",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-105.woff2",
+      "sha256": "b03b6554ea3075239368c128196861b8fbc6d3ae8b3d08a2ef28b74846b5a2c5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-106.woff2",
+      "sha256": "72d2f215ff5764c0cdf6c0f7d8167020aabea565a333bdb37f334d81f2036d21",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/noto-sans-tc-107.woff2",
+      "sha256": "ab0e8e76a5f721db5e7a0a673e821b129470976f84b60d212686b428dbd2f3b5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "fonts/noto-sans-tc/v40/source.json",
+      "sha256": "1b7768918504aff60d4025d203e1fd19d03680e1a6d575bb6f83b9498b299f91",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "heroboard.html",
+      "sha256": "19ced7553518594f33ea5354fdb48491d63a4348af5f864f27f0efee5da080c6",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "i18n.css",
+      "sha256": "200def16e8f8d9d12225b005eba7ac803798e33a8b33b14dc734b28e181177b9",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "i18n.js",
+      "sha256": "f601c3dab3a6a28eb75a8b069fa502b18b098763753b87d02a6895ec311c3059",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/1- ai session card prompt-removed.png",
+      "sha256": "4b80a0e19e4fc7d418f12f02455038837c72a6dae8b62c9fc6be7bdb472b03fd",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/1-ai session card-removed.png",
+      "sha256": "6c1f9b2f89fb594ac83790d317b38c3f6113a9a4f27dfbbad0dfc2ee9d761bb8",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/1-progress tab-removed.png",
+      "sha256": "3d6907ea86210df128e61cb0d5c819e07042d33ae17abfbe1ace7e89506738eb",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/1-swap exercise type-removed.png",
+      "sha256": "d3813f4bca99040a6a7aa9228cd86970e2926d4e6b65a7289b36953794ee41c1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/1-timer-removed.png",
+      "sha256": "248ae5f5f156e3dfa20e0a6f2002eb06098fd31ba6fef4a190e8da17a7173c93",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2- ai session card prompt-removed.png",
+      "sha256": "e2bbc1e723ea1c1a26087cd466efca54f97b49b49b9977824595d2d6791401b0",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2-ai session card-removed.png",
+      "sha256": "f52ef5b4b378cc7c2597f1f2f7e8346b1e31e69a3e980de18df6211db2f9da73",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2-progress tab-removed.png",
+      "sha256": "8a7114e89187cf27cdc9c59a88d7495d13c1a03f04c574fb718df5311d31c612",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2-progress tab.png",
+      "sha256": "24a5b4444cfe98749ec716b5b83eb991f6d2ca8e3ae72d3ed3bc12ed00ecd8d5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2-swap exercise type-removed.png",
+      "sha256": "033cd745afe43315b1c269a9e64d769573e6204ab15f5f5e8779717e6ef4a884",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/2-timer-removed.png",
+      "sha256": "c397686cb6e274c341e76e7198c5de7583eb640c2fdf4ced7fee79e7d30f10d1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/3-timer-removed.png",
+      "sha256": "695a567d7c6a07ed1444e5aeeef0bc1243bd99aad272e4b16510278fde9e8e20",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/4-timer-removed.png",
+      "sha256": "867834f904d342c76e5deacbf816e1bcf96c3869878730bff3a861f9ae1f7590",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/app-store-badge.png",
+      "sha256": "411483400ca958aaa5b70f2b90ac67fd92aaba5d24301094f1669297b3a917d0",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/background .png",
+      "sha256": "b307f533496a7ea9f1cb6071dacfe6e06e16a71b574ba76745328029a65ca9cd",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/background-removed.png",
+      "sha256": "4a3db5c5eb3852742a4e024487448d7af5b8712e926c35da13b97a09afd7bc67",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/click-indicator.gif",
+      "sha256": "c0dd360c25550a8d0239536a5d9f85176b228191ae28e7a3ac029139d10ff7e5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/google-g.svg",
+      "sha256": "72bc1e4504d2761f5ba101c0d68b9fa8fa140a1596b70a958597d28535ddcb69",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/homepage view 1.png",
+      "sha256": "5b64b0fb8dff7bfda9f98eade05f6b096b5a24eb5d61390374f9e2a7cdcfb5f6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/homepage view darkmode.png",
+      "sha256": "73e1fd5363f214d216a3fff1c064d3ee2721a132187712c34afab7b7f194acc6",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/homepage-view-1-removed.png",
+      "sha256": "5374d0ebf33c99d5541e3057f59434e1928d70aebc18e20f70e03aa1aed0f6bb",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/homepage-view-darkmode-removed.png",
+      "sha256": "795b3b5ceb0077384ef68cbf5d45f6f161ca3bc69bad2ff0571f74c2a8a9940e",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/homepageview.png",
+      "sha256": "035d9daf3ad7d50cbaa4a20f317381b1f70473b1f0bde3e7b6e5fb1168e1e3f5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/liftally-social-preview.png",
+      "sha256": "0d0a91ddd593d7469c9adcd26e2f23c3f55c2e6d81d7c62c9913e7c2fc381bb5",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "images/logo.png",
+      "sha256": "1d74d95eb1f3a2b59168b7420d1f5bc58c42ed7709b3afa0b19d5c4d0574ab28",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "index.html",
+      "sha256": "f2eb4c11c24f132868e6d2f8788f1004ce36340e0494b16fe22f80e029ff91e7",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "locales/zh-hant.js",
+      "sha256": "912257997f1cd60a4d989dada0407bdadc16efa3b71671a4a7635bd68fd50251",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "plan-week-admin.css",
+      "sha256": "47e74278a2ccb32ea074f9566c3b27a7347e42f752b23126a1cdbd723c299347",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "plan-week-admin.js",
+      "sha256": "0906f79271ed8ce0df78e940b0438c8c44f070dff172b0682679cb482dfc0f40",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "plan-week.html",
+      "sha256": "f97b82eeeeec846010e058adc3bf6e9e2dde1e207db1bdeb5bf29ed05ded26ed",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "privacy.html",
+      "sha256": "3042a06699f6eb93a896ad19cf5cc76ba30df06f40865b1e89efb0e442ffd3f1",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "request-access.html",
+      "sha256": "71152fc440e04fa3311db4591202c03d4eb1e8e5693f78583efeb93a6ad39c91",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "99a09555046cde415e1069d889df59ccc1fb1e160b14ef8702d64a4b28ffede2",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "site.css",
+      "sha256": "741e7cbeaded085faabb9fb2fbf21e62f778d24988dd93b7420359192774aad3",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "site.js",
+      "sha256": "e8f8a41b7965c267a026c805a59788bbad92fef28b36019b0596b3e14d81c75b",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "1bedc2def505cc97f83b2b40000c3d65a1e2f2cc613df397812900a7b9798214",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "style.css",
+      "sha256": "37fe38e94da65dee4855d6f1cf790a7c02853f1ac7b96def6717078d529e24a1",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "terms.html",
+      "sha256": "6e31f0a7e0c1a401d2f5e33b1083a99244c9d3766e9486a145dd5ee91d6ed3ee",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "vote.js",
+      "sha256": "62532187e327673051cffb6c67032b26984882bd38ae14aaa6a960dc368d8fd8",
+      "origin": "unchanged-live"
+    },
+    {
+      "path": "website-faq.html",
+      "sha256": "a9e46ba653d36e489ce51e7cbcd240bfd192ad5b5c8539e5d4fcd93919022c0d",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "weight-class-explorer.html",
+      "sha256": "e5dfaaa86633dca5afddc0bf4dfdcf71517e26e3497e77cea811b0833db8a09a",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot/index.html",
+      "sha256": "d0087fe19223f928ad5ab98082bc20a14a1dafffd46e7f4775c547b42b004306",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-chip-gestures.js",
+      "sha256": "ba928dbd51ec173d739affd73c3a4655affe3d1b6947795e5de8852cc6ac8964",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-planner-links.js",
+      "sha256": "369f0511100e6b1419344efd09b4ae566dc183fe10c36089577f7a5f446a5cba",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-planner.css",
+      "sha256": "1708ad71c8ca2734b4ace7335453464cc697fa5cbfd851701cccef5aef964996",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-planner.html",
+      "sha256": "1470a966f9a7ac2501f17e997162c9b641bb8c66e83d162ee61b38ddeda9ecd7",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-planner.js",
+      "sha256": "3cfc8c9645fec126e5fdf95a118b1846010c3b9b41670f5c4a7664856b6ef41c",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "wot-share-actions.js",
+      "sha256": "d758dda5f7e50bc389eb8266130697ddedef09cabe8bdf14693d94bfb1cb7ed5",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "zh-hant/index.html",
+      "sha256": "18641c209cf63a2bcaf94cf05f8d8f84c8bc70c21f53bf380ecaf3a75d568ebd",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "zh-hant/website-faq.html",
+      "sha256": "3ea89c12a3b11f2db1db3ec5c9cce852546552756da3cf151d11fc945453206e",
+      "origin": "approved-website-change"
+    },
+    {
+      "path": "zh-hant/weight-class-explorer.html",
+      "sha256": "d69a846752cc92885df71b769220806c8895375c34ba96d3f3bc23055bc07f7e",
+      "origin": "approved-website-change"
+    }
+  ],
+  "changedFiles": [
+    "wot-planner.js",
+    "admin-wot-embed.js",
+    "wot-planner.css",
+    "index.html",
+    "plan-week-admin.css",
+    "terms.html",
+    "app-faq.html",
+    "heroboard.html",
+    "wot-chip-gestures.js",
+    "plan-week.html",
+    "wot-share-actions.js",
+    "account.html",
+    "request-access.html",
+    "auth-navigation.js",
+    "plan-week-admin.js",
+    "admin-wot.js",
+    "website-faq.html",
+    "weight-class-explorer.html",
+    "admin-wot.html",
+    "wot-planner.html",
+    "site.js",
+    "wot-planner-links.js",
+    "privacy.html",
+    "admin-wot.css",
+    "zh-hant/index.html",
+    "zh-hant/website-faq.html",
+    "zh-hant/weight-class-explorer.html",
+    "locales/zh-hant.js",
+    "wot/index.html",
+    "data/wot-planner-suggestions.json"
+  ],
+  "preservedRoutes": [
+    {
+      "glob": "/wot/**",
+      "path": "/wot/index.html"
+    }
+  ],
+  "excluded": [
+    "App",
+    "existing functions changes",
+    "Firestore/Storage rules changes",
+    "admin-wot-functions and local preview server",
+    "private settings and local drafts",
+    "unrelated root-source changes"
+  ],
+  "blockers": [
+    "Admin video import API currently exists only in local preview; Hosting-only deployment cannot enable it. Ordinary WOT planning/import/sharing uses existing production endpoints.",
+    "Latest visual, touch and sharing acceptance must be confirmed by user."
+  ],
+  "adminBackend": "Separate admin-wot codebase; cloud prerequisites configured; code NOT DEPLOYED"
+}

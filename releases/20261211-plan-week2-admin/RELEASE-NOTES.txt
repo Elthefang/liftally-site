@@ -1,0 +1,42 @@
+網站 Plan Week 與管理者 API 發布準備 — 尚未部署
+版本：20261211-plan-week2-admin
+
+這次準備發布
+1. 前一份已整理的英文 Plan Week：排課、建議與匯入群組 chips、搜尋、
+   拖曳、儲存草稿、分享卡及網站導覽入口。
+2. 分享卡補上同一連結可在 Liftally App 預覽、匯入課表副本的提示。
+3. 分享頁保留課表預覽，新增 Open in Liftally、Use on website 入口，
+   保留原 App Store 連結。說明下載後要重新開啟同一連結，匯入不會自動同步。
+4. 新增獨立 admin-wot 後端發布單位，只包含 adminWOT。
+   管理者在既有 Insert from Link 欄位使用 WOT／Facebook Reel 公開文字來源，
+   讀取失敗可貼文字，確認 AI 草稿後沿用原 WOT 分享服務。
+5. 私有草稿與來源資料雲端保存 30 天，使用量紀錄 7 天；API 會拒絕讀取
+   過期資料，實際清除仍需另行啟用指定私有集合的 TTL。
+6. GitHub 分開準備管理者 API 與 Hosting 手動發布流程；push、PR 不觸發部署。
+
+保留／排除
+- 不修改 App、既有 AI/WOT 後端服務、公開課表格式及既有分享連結路由。
+- 不帶入主工作目錄其他 functions/、Firestore/Storage rules 或其他任務變更。
+- 不改 Explorer 計算、資料來源規則或 50 人門檻，不重建資料。
+- 個人 UID、私有設定、登入憑證、本機草稿與 node_modules 不放進 GitHub 或 Hosting。
+- 新 API 仍使用同一 Firebase 專案的 AI、分享、儲存及計費資源；獨立服務
+  不代表整個專案的成本或資料權限已完全隔離。
+
+準備核對結果（不是實際操作驗收）
+- 封存網站 189 個檔案，相對已核對的線上基準有 30 個核准差異。
+- 管理者後端另有獨立來源與鎖定相依版本，不放入網站公開檔案。
+- 正式 Functions 清單只讀核對：19 個既有服務，沒有同名 adminWOT。
+  當次清單的 Firestore 觸發器沒有涵蓋新的私有集合；發布前仍需重查。
+- App 原始碼與 AASA 路徑支援既有 /wot/weekly-plan/<id>。
+  目前 App Store 實機版本是否成功匯入，留給使用者實測。
+- 沒有執行測試套件、瀏覽器互動驗收、部署或修改線上設定。
+
+發布前仍要完成（尚未套用）
+- 專用執行身分及最小必要權限、私有集合的正式規則核對。
+- GitHub 私有管理者名單與部署憑證可用性、production 人工核准設定。
+- 指定私有集合的 TTL、用量／費用警示與這版操作驗收。
+- 發布當下重新比對 Hosting 線上版本，確認沒有其他更新需要合併。
+具體設定與回復步驟見 admin-wot-functions/DEPLOYMENT.txt。
+
+本機預覽：http://localhost:8784/plan-week
+發布草稿：https://github.com/Elthefang/liftally-site/pull/2
