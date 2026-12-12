@@ -17,6 +17,6 @@
   "programDeployed": false,
   "codeUploaded": false,
   "configuredAt": "2026-12-12T09:47:45.645Z",
-  "githubReadOnlyCheck": "PENDING",
-  "userApprovedExactScope": true
+  "githubReadOnlyCheck": "PASSED: 20 of 20",
+  "githubRunURL": "https://github.com/Elthefang/liftally-site/actions/runs/48959996962"
 }

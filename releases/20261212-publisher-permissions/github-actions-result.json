@@ -1,0 +1,137 @@
+{
+  "credentialPresent": true,
+  "authenticated": true,
+  "serviceAccountEmail": "liftally-website-deploy@myappproject-f71fd.iam.gserviceaccount.com",
+  "approvedPermissionPhasePassed": true,
+  "deploymentPerformed": false,
+  "checks": {
+    "projectApprovedOnly": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "dedicatedRuntime": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "dedicatedBuild": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "existingAppIdentityDenied1": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "existingAppIdentityDenied2": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "existingAppIdentityDenied3": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "existingAppIdentityDenied4": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "existingAppIdentityDenied5": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "adminSecretMetadataOnly": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "sourceBucketScoped": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "artifactRepositoryReadOnly": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "hostingSiteRead": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "adminFunctionAbsent": {
+      "passed": true,
+      "status": 404,
+      "missing": [],
+      "unexpected": []
+    },
+    "sourceBucketPrivate": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "artifactRepositoryRead": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "secretVersionMetadata": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "apiEnabled:cloudfunctions.googleapis.com": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "apiEnabled:cloudbuild.googleapis.com": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "apiEnabled:run.googleapis.com": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    },
+    "apiEnabled:artifactregistry.googleapis.com": {
+      "passed": true,
+      "status": 200,
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "runID": 48959996962,
+  "jobID": 150586744205,
+  "workflowURL": "https://github.com/Elthefang/liftally-site/actions/runs/48959996962",
+  "phase": "first-create-private",
+  "programDeployed": false,
+  "source": "Actual GitHub Actions read-only audit log",
+  "publicTransportDeferred": true,
+  "ongoingUpdatePermissionsDeferred": true
+}
